@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>КодКвест — C# и JavaScript с нуля</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="КодКвест — бесплатный интерактивный курс по основам JavaScript и C# для новичков: уроки и теория, 100 заданий, тренажёр со случайными задачами, достижения.">
+<meta property="og:title" content="КодКвест — C# и JavaScript с нуля">
+<meta property="og:description" content="Бесплатные уроки, теория и 100 заданий по JavaScript и C#. Тренажёр, достижения, сертификат.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#fdfdfa">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Neucha&family=PT+Serif:wght@400;700&display=swap">
+<style>
+:root{--paper:#fdfdfa;--ln:rgba(70,120,200,.17);--mg:rgba(236,96,96,.5);--sheet:#fff;--tx:#1d2540;--ink:#2338a6;--mu:#5d6785;--bd:#cfd6ee;--code:#141923;--cf:#e3e8ff;--ok:#12a36a;--er:#e03a3a;--js:#ffb000;--cs:#a58bff;--sh:0 2px 0 rgba(20,30,70,.07),0 14px 26px rgba(30,40,90,.13);--hand:Neucha,"Segoe Print","Bradley Hand",cursive;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#1c2925;--ln:rgba(255,255,255,.055);--mg:rgba(255,150,150,.32);--sheet:#25352f;--tx:#eef3e6;--ink:#f4efc4;--mu:#a9b8ac;--bd:#40544b;--code:#0e1411;--sh:0 14px 28px rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{--paper:#1c2925;--ln:rgba(255,255,255,.055);--mg:rgba(255,150,150,.32);--sheet:#25352f;--tx:#eef3e6;--ink:#f4efc4;--mu:#a9b8ac;--bd:#40544b;--code:#0e1411;--sh:0 14px 28px rgba(0,0,0,.35)}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px)}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+*{box-sizing:border-box}
+body{--a1:#ffd23f;--a2:#ffb000;--ac:var(--js);--on:#2b2000;--hlc:color-mix(in srgb,var(--a1) 72%,transparent);margin:0;min-height:100vh;color:var(--tx);font:18px/1.7 "PT Serif",Georgia,serif;background-color:var(--paper);background-image:linear-gradient(var(--ln) 1px,transparent 1px),linear-gradient(90deg,var(--ln) 1px,transparent 1px);background-size:28px 28px}
+body[data-l=cs]{--a1:#c9b6ff;--a2:#8f73ff;--ac:var(--cs);--on:#1a1040}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--paper)}
+body::after{content:"";position:fixed;top:0;bottom:0;left:clamp(10px,calc(50% - 560px),220px);width:2px;background:var(--mg);pointer-events:none;z-index:-1}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:10px max(20px,calc((100% - 1040px)/2));background:var(--paper);border-bottom:2px dashed var(--bd)}
+.logo{margin-right:auto;font:400 1.7rem var(--hand);color:var(--ink)}
+.top a{color:var(--mu);font:400 1.2rem var(--hand);text-decoration:none;transition:color .2s}
+.top a:hover,.top .logo{color:var(--ink)}
+#xp{padding:2px 12px;background:var(--hlc);color:var(--on);font:400 1.15rem var(--hand);transform:rotate(-2deg);box-shadow:0 3px 6px rgba(0,0,0,.15)}
+#rp{position:fixed;top:env(safe-area-inset-top,0px);left:0;z-index:40;width:0;height:5px;background:repeating-linear-gradient(45deg,var(--a2) 0 8px,var(--a1) 8px 16px)}
+button{font:400 1.15rem var(--hand);color:var(--tx);background:var(--sheet);border:2px dashed var(--ink);border-radius:8px 14px 10px 13px;padding:7px 18px;cursor:pointer;transition:transform .15s,background .15s,box-shadow .15s}
+button:hover{transform:rotate(-1.5deg) translateY(-2px);background:color-mix(in srgb,var(--a1) 30%,var(--sheet))}
+button:active{transform:scale(.95) rotate(1deg)}
+button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.pri{border:2px solid var(--on);background:var(--a1);color:var(--on);box-shadow:0 4px 0 var(--on)}
+.pri:hover{background:var(--a1);box-shadow:0 7px 0 var(--on)}
+.pri:active{transform:translateY(4px);box-shadow:0 0 0 var(--on)}
+.big{padding:10px 26px;font-size:1.35rem}
+.shine{position:relative;overflow:hidden}
+.shine::after{content:"";position:absolute;top:0;left:-70%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);transition:left .5s}
+.shine:hover::after{left:130%}
+h1,h2,h3,h4{font-family:var(--hand);font-weight:400;color:var(--ink)}
+h1{margin:0 0 18px;font-size:clamp(2.7rem,6.4vw,4.8rem);line-height:1.08}
+h2{margin:0 0 10px;font-size:clamp(1.9rem,3.4vw,2.3rem);line-height:1.2}
+h3{margin:0 0 6px;font-size:1.5rem}
+p{margin:10px 0}
+.mk{background:linear-gradient(transparent 58%,var(--hlc) 58%) no-repeat;background-size:0 100%;animation:mark 1s .7s forwards;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+@keyframes mark{to{background-size:100% 100%}}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;max-width:1040px;margin:0 auto;padding:60px 20px 70px}
+.lead{max-width:34ch;font-size:1.25rem;color:var(--mu)}
+.cta{display:flex;flex-wrap:wrap;gap:16px;margin-top:28px}
+.in{animation:up .7s var(--d,0s) both}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+.win,.ex{position:relative;border-radius:6px;background:var(--code);color:var(--cf);font:500 14.5px/1.6 "JetBrains Mono",ui-monospace,Consolas,monospace;box-shadow:0 16px 30px rgba(0,0,0,.28)}
+.win{--ac:var(--js);font-size:15px;transform:rotate(1.2deg)}
+.ex{margin:16px 0}
+.win::before,.ex::before{content:"";position:absolute;top:-11px;left:22px;width:74px;height:22px;transform:rotate(-4deg);background:rgba(255,226,120,.78)}
+.bar{display:flex;align-items:center;gap:6px;padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.1)}
+.bar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}
+.bar i+i{background:#febc2e}
+.bar i+i+i{background:#28c840}
+.bar span{margin-left:8px;color:#8a94b3;font-size:.85rem}
+.bar .mini{margin-left:auto;padding:2px 12px;border:1px solid rgba(255,255,255,.3);border-radius:6px;background:transparent;color:var(--cf);font-size:1rem}
+pre{margin:0;padding:14px 16px;overflow-x:auto;font:inherit}
+.win pre{min-height:150px}
+#tw::after{content:"▌";color:var(--ac);animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.res{min-height:48px;padding:10px 16px 12px;border-top:1px dashed rgba(255,255,255,.2);color:#b8c4ea}
+.res:only-child{border:0}
+.win .res{color:var(--ac)}
+.res b{display:block;margin-bottom:2px;font:400 1rem var(--hand);color:#8a94b3}
+.res div div{color:#8df0b8;animation:up .3s both}
+.k{color:#c792ea}.s{color:#c3e88d}.n{color:#f78c6c}.c{color:#6b7a99}.o{color:#82aaff}
+.badge{position:absolute;padding:8px 14px;background:#fff176;color:#3b3200;font:400 1.1rem var(--hand);box-shadow:0 10px 16px rgba(0,0,0,.2);transform:rotate(4deg);animation:fl 3.2s ease-in-out infinite}
+.b1{top:-24px;right:14px}
+.b2{bottom:-26px;left:18px;transform:rotate(-3deg);animation-delay:-1.6s}
+@keyframes fl{50%{transform:translateY(-8px) rotate(-2deg)}}
+.sec{max-width:1040px;margin:0 auto;padding:30px 20px 50px}
+.sec h2{margin-bottom:30px;font-size:clamp(2rem,4vw,2.8rem)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:30px}
+.card{position:relative;padding:26px 28px;border-radius:3px;background:var(--sheet);box-shadow:var(--sh)}
+.steps .card{transition:transform .25s}
+.steps .card:nth-child(odd){transform:rotate(-.9deg)}
+.steps .card:nth-child(even){transform:rotate(.8deg)}
+.steps .card:hover{transform:rotate(0) translateY(-6px)}
+.steps .card::before{content:"";position:absolute;top:-12px;left:50%;width:88px;height:24px;margin-left:-44px;transform:rotate(-3deg);background:color-mix(in srgb,var(--a1) 60%,transparent)}
+.ico{display:block;margin-bottom:6px;font-size:2.2rem}
+main{max-width:820px;margin:0 auto;padding:26px 18px 50px}
+main.wide{max-width:1040px}
+.crumbs{margin-bottom:14px;color:var(--mu);font:400 1.1rem var(--hand)}
+.crumbs a{color:var(--tx);text-decoration:none;background:linear-gradient(transparent 60%,var(--hlc) 60%)}
+#ct{margin:0 0 8px;font-size:clamp(2.2rem,5.4vw,3.4rem);line-height:1.1}
+.pips{display:flex;gap:8px;margin:16px 0}
+.pips i{flex:1;height:16px;border:2px solid var(--ink);border-radius:4px}
+.pips i.on{background:var(--a1);animation:pp .5s}
+@keyframes pp{50%{transform:scale(1.15,1.5)}}
+.ls{display:flex;align-items:center;gap:16px;margin:16px 0;padding:14px 18px;border-radius:3px;background:var(--sheet);color:var(--tx);box-shadow:var(--sh);text-decoration:none;font:400 1.35rem var(--hand);animation:up .5s var(--d,0s) both;transition:transform .2s}
+.ls:hover{transform:translateX(10px) rotate(-.5deg)}
+.ls b{display:grid;place-items:center;width:42px;height:42px;border:2px solid var(--ink);border-radius:50% 44% 56% 48%;background:var(--hlc);color:var(--ink);font-weight:400}
+.ls span{flex:1}
+.ls em{font-style:normal;color:var(--mu);font-size:1.1rem}
+.stamp{display:inline-block;padding:0 10px;border:3px solid var(--er);border-radius:6px;color:var(--er);font:400 1.2rem var(--hand);letter-spacing:.08em;transform:rotate(-8deg);animation:slam .5s both}
+@keyframes slam{from{opacity:0;transform:rotate(-8deg) scale(2.6)}60%{opacity:1;transform:rotate(-8deg) scale(.9)}}
+#st{position:absolute;top:22px;right:24px;font-size:1.8rem}
+.sp{display:flex;gap:8px;margin-bottom:18px}
+.sp button{flex:1;padding:6px 4px;color:var(--mu)}
+.sp button.on{border-style:solid;background:var(--a1);color:var(--on)}
+.tabs{display:flex;gap:6px;margin:16px 0 22px;border-bottom:2px solid var(--ink)}
+.tabs a{padding:6px 22px;border:2px solid var(--ink);border-bottom:0;border-radius:12px 12px 0 0;background:var(--sheet);color:var(--tx);font:400 1.25rem var(--hand);text-decoration:none;transition:transform .15s}
+.tabs a:hover{transform:translateY(-3px)}
+.tabs a.on{background:var(--a1);color:var(--on)}
+.toc{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px}
+.tp{margin-top:34px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.lg{display:inline-block;margin:0 0 8px;padding:0 12px;background:var(--hlc);color:var(--on);font-size:1.5rem}
+.card+.card{margin-top:30px}
+.card h3{margin:24px 0 6px}
+#c2 h3,#pr h3{margin-top:0}
+.note{margin-top:20px;padding:14px 20px;background:color-mix(in srgb,var(--a1) 26%,var(--sheet));box-shadow:0 6px 12px rgba(0,0,0,.12);transform:rotate(-.4deg)}
+.note b{display:block;font:400 1.35rem var(--hand);color:var(--ink)}
+.note ul{margin:6px 0 0;padding-left:20px}
+.note li{animation:up .5s var(--d,0s) both}
+.row{display:flex;flex-wrap:wrap;gap:14px}
+textarea{display:block;width:100%;min-height:160px;margin:14px 0;padding:14px;border:0;border-radius:6px;background:var(--code);color:var(--cf);font:500 14.5px/1.6 "JetBrains Mono",ui-monospace,Consolas,monospace;resize:vertical;tab-size:2;box-shadow:0 10px 20px rgba(0,0,0,.22)}
+.mu{color:var(--mu);font-size:.9rem}
+.task{font-weight:700}
+#qo button.good{border-style:solid;background:var(--ok);color:#fff}
+#qo button.bad{border-style:solid;background:var(--er);color:#fff;animation:sk .4s}
+@keyframes sk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+#qm,#msg{margin-top:12px;font-weight:700}
+.ok{color:var(--ok)}.er{color:var(--er)}
+#cont,#nx{margin-top:14px}
+[hidden]{display:none!important}
+footer{padding:30px 20px;text-align:center;color:var(--mu);font:400 1.1rem var(--hand)}
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .6s,transform .6s}
+.js .rv.show{opacity:1;transform:none}
+.cf{position:fixed;top:-16px;z-index:50;width:10px;height:14px;pointer-events:none;animation:fall 1.5s ease-in forwards}
+@keyframes fall{to{transform:translate(var(--x),105vh) rotate(720deg)}}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:36px}.cols{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}.mk{background-size:100% 100%}}
+#xp{display:inline-block}
+.ann{padding:6px 14px;text-align:center;background:var(--a1);color:var(--on);font:400 1.1rem var(--hand)}
+.ann a{color:var(--on);text-decoration:underline}
+input{width:100%;max-width:340px;padding:8px 12px;border:2px dashed var(--ink);border-radius:8px;background:var(--sheet);color:var(--tx);font:inherit}
+.btn{display:inline-block;padding:7px 18px;border-radius:8px 14px 10px 13px;font:400 1.15rem var(--hand);text-align:center;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:rotate(-1.5deg) translateY(-2px)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:28px;margin:30px 0 24px}
+.plan{display:flex;flex-direction:column;gap:6px;padding-top:30px;transition:transform .25s}
+.plan:nth-child(odd){transform:rotate(-.7deg)}
+.plan:nth-child(even){transform:rotate(.6deg)}
+.plan:hover{transform:rotate(0) translateY(-6px)}
+.plan::before{content:"";position:absolute;top:-12px;left:50%;width:80px;height:22px;margin-left:-40px;transform:rotate(-3deg);background:color-mix(in srgb,var(--a1) 60%,transparent)}
+.plan ul{margin:6px 0 14px;padding-left:20px;flex:1}
+.price{font:400 2.4rem var(--hand);color:var(--ink)}
+.save{align-self:flex-start;padding:2px 10px;background:#fff176;color:#3b3200;font:400 1rem var(--hand);transform:rotate(-3deg)}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.facts span{padding:2px 14px;border:2px dashed var(--ink);border-radius:99px;font:400 1.1rem var(--hand)}
+.learn{margin:8px 0 22px;padding:0;list-style:none}
+.learn li{position:relative;padding:4px 0 4px 32px}
+.learn li::before{content:"✓";position:absolute;left:0;color:var(--ok);font:700 1.3rem var(--hand)}
+.ls.lock{opacity:.72}
+details{margin:12px 0;padding:12px 18px;border-radius:3px;background:var(--sheet);box-shadow:var(--sh)}
+summary{cursor:pointer;color:var(--ink);font:400 1.3rem var(--hand)}
+details[open] summary{margin-bottom:6px}
+.ach{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px}
+.ach1{text-align:center}
+.ach1 b{color:var(--ink);font:400 1.3rem var(--hand)}
+.off{opacity:.45;filter:grayscale(1)}
+.cert{margin:16px 0;padding:44px 28px;border:7px double var(--ink);background:var(--sheet);box-shadow:var(--sh);text-align:center}
+.cp{color:var(--ink);font:400 clamp(2rem,6vw,3.4rem) var(--hand);letter-spacing:.18em}
+.cert h2{margin:6px 0 10px;font-size:clamp(2rem,5vw,3rem)}
+.promo{padding:38px 28px;text-align:center}
+footer a{color:var(--ink)}
+@media print{.top,.ann,footer,#rp,.noprint{display:none!important}body{background:#fff}body::after{display:none}}
+.tg{padding:1px 10px}
+.toast{position:fixed;left:50%;bottom:24px;z-index:60;padding:10px 22px;background:var(--a1);color:var(--on);font:400 1.25rem var(--hand);box-shadow:0 10px 24px rgba(0,0,0,.3);transform:translateX(-50%) rotate(-1deg);animation:fade .4s}
+@keyframes fade{from{opacity:0}}
+.meter{height:12px;margin:8px 0;border:2px solid var(--ink);border-radius:4px}
+.meter i{display:block;height:100%;background:var(--a1);transition:width .6s}
+.skill{display:grid;grid-template-columns:minmax(120px,1.2fr) 2fr auto;gap:12px;align-items:center}
+.skill em{font-style:normal;color:var(--mu);font-size:.9rem}
+#pan{display:block;margin-top:12px}
+.pips{gap:3px}
+.buddy{position:fixed;left:14px;bottom:14px;z-index:55;display:flex;align-items:flex-end;gap:8px;pointer-events:none}
+.buddy span{font-size:2.4rem;animation:bob 2.4s ease-in-out infinite}
+.bub{max-width:220px;padding:8px 14px;border-radius:12px 12px 12px 2px;background:#fff176;color:#3b3200;font:400 1.1rem var(--hand);box-shadow:0 8px 16px rgba(0,0,0,.2);animation:fade .3s}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-4deg)}}
+body[data-pal=mint]{--a1:#7fe0b5;--a2:#1fa97a;--ac:#1fa97a;--on:#04271b}
+body[data-pal=sunset]{--a1:#ff9a8b;--a2:#ff5e7e;--ac:#ff5e7e;--on:#3b0a14}
+.plan .ico{font-size:2.6rem}
+.toast{cursor:default}
+.top a.don{color:var(--er)}
+.fcols{display:flex;flex-wrap:wrap;justify-content:center;gap:28px 60px;margin-bottom:16px;text-align:left}
+.fcols div{display:flex;flex-direction:column;gap:4px}
+.fcols b{color:var(--ink);font:400 1.3rem var(--hand)}
+footer a{color:var(--tx);text-decoration:none}
+footer a:hover{text-decoration:underline}
+.cardno{display:inline-block;margin:10px 0;padding:10px 18px;border:2px dashed var(--ink);background:var(--sheet);font:500 1.5rem "JetBrains Mono",ui-monospace,monospace;letter-spacing:.1em}
+</style>
+</head>
+<body data-l="js">
+<noscript>Для работы сайта нужен включённый JavaScript.</noscript>
+<div class="ann">🎁 Весь сайт бесплатный · Нравится? <a href="#support">Поддержи проект ❤</a></div>
+<div class="top"><a class="logo" href="#home">🧩 КодКвест</a><a href="#theory">Теория</a><a href="#practice">Тренажёр</a><a href="#js">JavaScript</a><a href="#cs">C#</a><a href="#shop">Магазин</a><a href="#achievements">Достижения</a><a href="#support" class="don">❤ Поддержать</a><a id="xp" href="#shop" title="Твои очки — трать их в магазине"></a><button id="tg" class="tg" title="Сменить тему">🌓</button><button id="sn" class="tg" title="Звук">🔊</button><button class="pri shine" data-go="js">Начать бесплатно</button></div>
+<div id="v-home">
+<section class="hero">
+<div>
+<h1 class="in"><span class="mk">Программируй с первого урока</span></h1>
+<p class="lead in" style="--d:.12s">Короткие уроки по C# и JavaScript, живой код и очки опыта. Ничего не нужно устанавливать.</p>
+<div class="cta in" style="--d:.24s"><button class="big pri shine" data-go="js">Начать с JavaScript</button><button class="big" data-go="cs">Начать с C#</button></div>
+</div>
+<div class="win in" id="win" style="--d:.3s">
+<span class="badge b1">⭐ +10 XP</span><span class="badge b2">✓ Задание выполнено</span>
+<div class="bar"><i></i><i></i><i></i><span id="fn">hero.js</span></div>
+<pre id="tw"></pre><div class="res" id="res"></div>
+</div>
+</section>
+<section class="sec" id="how"><h2>Как это работает</h2>
+<div class="steps rv">
+<div class="card"><span class="ico">📖</span><h3>Читай</h3><p>Короткое объяснение и пример на пару строк.</p></div>
+<div class="card"><span class="ico">⌨️</span><h3>Пиши</h3><p>Проверь себя тестом и реши задание. JavaScript запускается прямо здесь.</p></div>
+<div class="card"><span class="ico">🚀</span><h3>Расти</h3><p>За каждый урок — 10 XP, новый уровень и конфетти.</p></div>
+</div></section>
+
+<section class="sec"><h2>Выбери курс</h2>
+<div class="steps rv">
+<div class="card"><span class="ico">🟨</span><h3>JavaScript</h3><p>Язык, который оживляет сайты. 50 заданий, код запускается прямо на странице.</p><button class="pri shine" data-go="js">Открыть курс</button></div>
+<div class="card" style="--a1:#8b6cff;--a2:#5b4bff;--on:#fff"><span class="ico">🟪</span><h3>C#</h3><p>Язык игр на Unity и приложений. 50 заданий, задания на подстановку.</p><button class="pri shine" data-go="cs">Открыть курс</button></div>
+<div class="card" style="--a1:#7fe0b5;--a2:#1fa97a;--on:#04271b"><span class="ico">📖</span><h3>Только теория</h3><p>Читай без заданий: справочник по каждому языку и сравнение рядом.</p><button class="pri shine" data-go="theory">Читать</button></div>
+</div></section>
+<section class="sec"><div class="note"><b>💡 Совет дня</b><span id="tip"></span></div></section>
+<section class="sec"><div class="card promo"><h2>Тренажёр: каждый раз новые задачи</h2><p>Выбери модуль — переменные, циклы, функции, массивы — и решай случайные задания. Каждый день есть новая «Задача дня».</p>
+<div class="row" style="justify-content:center;margin-top:16px"><button class="big pri shine" data-go="practice">Открыть тренажёр</button><button class="big" data-go="practice-daily">Задача дня</button></div></div></section>
+<section class="sec"><div class="card promo"><h2>Очки и награды</h2><p>За уроки, задачи, задачу дня и достижения ты получаешь очки. Трать их в магазине: подсказки, пропуски задач, новые облики Кодика и палитры оформления.</p>
+<div class="row" style="justify-content:center;margin-top:16px"><button class="big pri shine" data-go="shop">В магазин</button><button class="big" data-go="achievements">Мои достижения</button></div></div></section>
+<section class="sec"><h2>Почему здесь удобно учиться</h2>
+<div class="steps rv">
+<div class="card"><span class="ico">✍️</span><h3>Практика в каждом уроке</h3><p>Пишешь код и сразу видишь результат или подсказку.</p></div>
+<div class="card"><span class="ico">🧪</span><h3>Мгновенная проверка</h3><p>Задание проверяется автоматически: не нужно ждать преподавателя.</p></div>
+<div class="card"><span class="ico">🏆</span><h3>Прогресс и достижения</h3><p>Очки опыта, штампы «ЗАЧЁТ» и значки за успехи.</p></div>
+<div class="card"><span class="ico">🎓</span><h3>Сертификат</h3><p>После прохождения курса откроется сертификат с твоим именем.</p></div>
+</div></section>
+<section class="sec"><div class="card promo"><h2>Весь сайт бесплатный</h2><p>Никаких подписок и закрытых уроков. Если КодКвест тебе помог, можно поддержать проект донатом на любую сумму — это добровольно.</p>
+<div class="row" style="justify-content:center;margin-top:16px"><button class="big pri shine" data-go="js">Начать учиться</button><button class="big" data-go="support">❤ Поддержать</button></div></div></section>
+</div>
+<main id="v-course" hidden>
+<div class="crumbs"><a href="#home">Главная</a> › <span id="cn"></span></div>
+<h2 id="ct"></h2>
+<p id="cd"></p>
+<div class="facts" id="fc"></div>
+<h3>Чему ты научишься</h3>
+<ul class="learn" id="lr"></ul>
+<h3>Программа курса</h3>
+<div class="pips" id="pb"></div>
+<div id="cl"></div>
+<button id="cont" class="big pri shine"></button>
+<div id="buy"></div>
+</main>
+
+<div id="rp" hidden></div>
+<main id="v-theory" hidden>
+<div class="crumbs"><a href="#home">Главная</a> › Теория</div>
+<h2>Справочник: читай без заданий</h2>
+<p>Все темы курса в виде статей. Выбери язык или режим «Рядом», чтобы сравнить JavaScript и C# построчно.</p>
+<div class="tabs"><a id="tj" href="#theory-js">JavaScript</a><a id="tc" href="#theory-cs">C#</a><a id="tv" href="#theory-vs">Рядом</a></div>
+<div class="toc" id="toc"></div>
+<div id="thb"></div>
+</main>
+<main id="v-sup" class="wide" hidden>
+<div class="crumbs"><a href="#home">Главная</a> › Поддержать</div>
+<h2>Поддержать проект ❤</h2>
+<p>КодКвест бесплатный: здесь нет подписок и закрытых уроков, все уроки, задачи и тренажёр доступны каждому. Если сайт тебе помог, можно сказать спасибо донатом на любую сумму. Это добровольно и ни к чему не обязывает.</p>
+<section class="card" id="sup"></section>
+<h3>Другие способы помочь</h3>
+<div class="row"><button id="shr" class="pri shine">🔗 Скопировать ссылку на сайт</button></div>
+<p>Расскажи о сайте другу или одногруппнику — этого уже достаточно, чтобы проект рос.</p>
+<h3>Что появится дальше</h3>
+<ul class="learn"><li>Новые модули и уровни в тренажёре</li><li>Новые уроки: объекты и классы, работа с данными, мини-проекты</li><li>Новые облики Кодика и палитры оформления</li></ul>
+</main>
+<main id="v-about" hidden>
+<div class="crumbs"><a href="#home">Главная</a> › О проекте</div>
+<h2>О проекте</h2>
+<p>КодКвест — бесплатный учебный сайт для тех, кто хочет разобраться в основах JavaScript и C# с нуля: короткие уроки с теорией, задачи с автоматической проверкой, тренажёр со случайными заданиями и награды за прогресс.</p>
+<h3>Как это устроено</h3>
+<ul class="learn"><li>Аккаунт не нужен: прогресс, очки и достижения хранятся в твоём браузере.</li><li>JavaScript запускается прямо на странице, а задания по C# проверяются по шаблону.</li><li>Все материалы открыты и бесплатны.</li></ul>
+<h3>Конфиденциальность</h3>
+<p>Сайт не отправляет твой код и прогресс на сервер и не использует аналитику. Единственное внешнее обращение — загрузка шрифтов Google Fonts. Если очистить данные браузера, прогресс сбросится.</p>
+<h3>Поддержка</h3>
+<p>Сайт развивается на добровольных донатах. Подробности — на странице <a href="#support">«Поддержать»</a>.</p>
+</main>
+<main id="v-me" hidden>
+<div class="crumbs"><a href="#home">Главная</a> › Профиль</div>
+<h2>Твой профиль</h2>
+<section class="card" id="mc"></section>
+<h2 style="margin-top:34px">Навыки</h2>
+<section class="card" id="sk"></section>
+<h2 id="ah" style="margin-top:34px">Достижения</h2>
+<div class="ach" id="ach"></div>
+</main>
+<main id="v-cert" class="wide" hidden>
+<div class="crumbs noprint"><a href="#me">Профиль</a> › Сертификат</div>
+<div id="cb"></div>
+</main>
+<main id="v-prac" class="wide" hidden>
+<div class="crumbs"><a href="#home">Главная</a> › <a href="#practice">Тренажёр</a></div>
+<h2>Тренажёр: случайные задачи</h2>
+<p>Выбери модуль и уровень: 🟢 лёгкий, 🟡 средний, 🔴 сложный. Следующий уровень открывается после 3 верных ответов на предыдущем. Чем выше уровень, тем больше очков: +2, +4 и +7.</p>
+<div class="tabs"><a id="pj" href="#practice-js">JavaScript</a><a id="pc" href="#practice-cs">C#</a></div>
+<div class="plans" id="pm"></div>
+<section class="card" id="ps" hidden>
+<h3 id="pt"></h3>
+<p class="task" id="pq"></p>
+<div class="ex" id="pcw"><pre></pre></div>
+<textarea id="ped" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Редактор кода"></textarea>
+<input id="pan" placeholder="Твой ответ" autocomplete="off">
+<div class="row" style="margin-top:14px"><button id="pck" class="pri shine">Проверить</button><button id="pnw">🎲 Новое задание</button><button id="phn">💡 Подсказка</button><button id="psk">⏭ Пропустить</button><button id="psl">Показать ответ</button></div>
+<div class="ex" id="pout" hidden><div class="res"><b>Твой результат</b><div></div></div></div>
+<p id="pmsg"></p><p class="mu" id="pst"></p>
+</section>
+</main>
+<main id="v-shop" class="wide" hidden>
+<div class="crumbs"><a href="#home">Главная</a> › Магазин</div>
+<h2>Магазин наград</h2>
+<p id="bal"></p>
+<div class="plans" id="shp"></div>
+<h3>Как заработать очки</h3>
+<ul class="learn" id="ern"></ul>
+</main>
+<main id="v-lesson" hidden>
+<div class="crumbs"><a href="#home">Главная</a> › <a id="bc"></a> › <span id="bl"></span></div>
+<div class="sp" id="sp"><button data-t="c1">1 Теория</button><button data-t="c2">2 Вопрос</button><button data-t="pr">3 Практика</button></div>
+<section class="card rv" id="c1">
+<h2 id="t"></h2><p id="x"></p><div id="b1"></div><p id="th"></p>
+<h3 id="bt"></h3><p id="bp"></p><div id="b2"></div>
+<div class="note"><b>Запомни</b><ul id="kp"></ul></div>
+</section>
+<section class="card rv" id="c2"><h3>Проверь себя</h3><p id="qq"></p><div class="row" id="qo"></div><p id="qm"></p></section>
+<section class="card rv" id="pr" hidden>
+<h3>Практика</h3>
+<p class="task" id="task"></p>
+<div class="ex"><div class="res"><b>Что должна вывести программа</b><div id="exp"></div></div></div>
+<textarea id="ed" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Редактор кода"></textarea>
+<p class="mu" id="note"></p>
+<div class="row"><button id="run" class="shine">▶ Запустить</button><button id="ck" class="pri shine">Проверить</button><button id="hb">💡 Подсказка</button></div>
+<div class="ex" id="out" hidden><div class="res"><b>Твой результат</b><div></div></div></div>
+<p id="msg"></p><span class="stamp" id="st" hidden>ЗАЧЁТ</span>
+<button id="nx" class="pri shine" hidden></button>
+</section>
+</main>
+<footer>
+<div class="fcols">
+<div><b>Учиться</b><a href="#js">JavaScript</a><a href="#cs">C#</a><a href="#theory">Теория</a><a href="#practice">Тренажёр</a></div>
+<div><b>Награды</b><a href="#shop">Магазин</a><a href="#achievements">Достижения</a><a href="#me">Профиль</a></div>
+<div><b>Проект</b><a href="#about">О проекте</a><a href="#support">Поддержать ❤</a></div>
+</div>
+<p>© 2026 КодКвест · Прогресс хранится только в твоём браузере</p>
+</footer>
+<div class="toast" id="toast" hidden></div>
+<div class="buddy"><span id="bi">🦊</span><div class="bub" id="bb" hidden></div></div>
+<script>
+document.documentElement.className='js';
+const $=id=>document.getElementById(id);
+const L={
+js:[
+{t:'Переменные',x:'Переменная — подписанная коробка для данных. В JS её создают через let, тип указывать не нужно.',ex:`let name = "Аня";
+let age = 12;
+console.log(name, age);`,task:'Увеличь score на 5 и выведи результат. Должно получиться 15.',s:`let score = 10;
+// прибавь 5 к score
+
+console.log(score);`,e:'15',m:[/score\s*(\+=|=\s*(score\s*\+|5\s*\+))/],h:'Попробуй score = score + 5; или короче — score += 5;'},
+{t:'Условия',x:'if выбирает, какой код выполнить. Условие пишут в круглых скобках, действие — в фигурных.',ex:`let hp = 3;
+if (hp > 0) {
+  console.log("Жив");
+} else {
+  console.log("Game over");
+}`,task:'Если temp больше 20 — выведи Жарко, иначе — Прохладно.',s:`let temp = 25;
+// твой if / else здесь
+`,e:'Жарко',m:[/if\s*\(/,/else/],a:[/temp\s*=\s*25/,'temp = 10','Прохладно'],h:'Нужны if (temp > 20) { ... } и else { ... } с двумя console.log.'},
+{t:'Циклы',x:'Цикл повторяет код. В for три части: старт, условие продолжения и шаг.',ex:`for (let i = 0; i < 3; i++) {
+  console.log("Привет!");
+}`,task:'Выведи числа от 1 до 5, каждое на новой строке.',s:`// твой цикл здесь
+`,e:'1\n2\n3\n4\n5',m:[/for|while/],h:'Начни с let i = 1 и повторяй, пока i <= 5.'},
+{t:'Функции',x:'Функция — именованный набор команд. Она принимает параметры и отдаёт результат через return.',ex:`function add(a, b) {
+  return a + b;
+}
+console.log(add(2, 3)); // 5`,task:'Допиши функцию twice: она возвращает число, умноженное на 2.',s:`function twice(n) {
+  // верни n * 2
+}`,test:'console.log(twice(4), twice(10));',e:'8 20',m:[/return/],h:'Внутри фигурных скобок напиши return n * 2;'}
+],
+cs:[
+{t:'Переменные',x:'В C# у каждой переменной есть тип, и его нужно указать. Целые числа — int, текст — string.',ex:`string name = "Аня";
+int age = 12;
+Console.WriteLine(name);`,task:'Замени ___ на тип целого числа. Программа должна вывести 15.',s:`___ score = 10;
+score = score + 5;
+Console.WriteLine(score);`,e:'15',m:[/\bint\s+score\s*=\s*10\s*;/],h:'Целое число — это int.'},
+{t:'Условия',x:'if в C# работает как в JS, а вывод делает Console.WriteLine.',ex:`int hp = 3;
+if (hp > 0)
+    Console.WriteLine("Жив");
+else
+    Console.WriteLine("Game over");`,task:'Замени ___ на оператор сравнения: жарко, если temp больше 20.',s:`int temp = 25;
+if (temp ___ 20)
+    Console.WriteLine("Жарко");
+else
+    Console.WriteLine("Прохладно");`,e:'Жарко',m:[/temp\s*>\s*20/],h:'«Больше» записывается знаком >.'},
+{t:'Циклы',x:'Цикл for устроен так же, как в JS, но счётчик получает тип int.',ex:`for (int i = 0; i < 3; i++)
+{
+    Console.WriteLine("Привет!");
+}`,task:'Замени ___ так, чтобы цикл вывел числа от 1 до 5 включительно.',s:`for (int i = 1; i ___ 5; i++)
+{
+    Console.WriteLine(i);
+}`,e:'1\n2\n3\n4\n5',m:[/i\s*<=\s*5/],h:'Нужно «меньше или равно»: <=.'},
+{t:'Методы',x:'Функции в C# называются методами. Перед именем указывают тип возвращаемого значения.',ex:`static int Add(int a, int b)
+{
+    return a + b;
+}
+
+Console.WriteLine(Add(2, 3));`,task:'Замени ___ на тип результата: метод Twice возвращает целое число.',s:`static ___ Twice(int n)
+{
+    return n * 2;
+}
+
+Console.WriteLine(Twice(4));`,e:'8',m:[/static\s+int\s+Twice\s*\(\s*int\s+n\s*\)/],h:'Метод возвращает целое число, значит тип — int.'}
+]};
+;
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const SN=[['let hp = 3;\nhp = hp - 1;\nconsole.log(hp);','2'],['int hp = 3;\nhp = hp - 1;\nConsole.WriteLine(hp);','2'],['for (let i = 1; i <= 3; i++) {\n  console.log(i);\n}','1  2  3']];
+function frame(c,o){const cs=c.includes('Console');$('fn').textContent=cs?'hero.cs':'hero.js';$('win').style.setProperty('--ac',cs?'var(--cs)':'var(--js)');$('res').textContent=o?'▶ '+o:''}
+async function tw(k){const [c,o]=SN[k%SN.length];frame(c,'');$('tw').textContent='';
+ for(const ch of c){$('tw').textContent+=ch;await wait(45)}
+ await wait(350);frame(c,o);await wait(2600);tw(k+1)}
+if(RM){$('tw').textContent=SN[0][0];frame(SN[0][0],SN[0][1])}else tw(0);
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+function confetti(){for(let k=0;k<36;k++){const e=document.createElement('i');e.className='cf';e.style.cssText='left:'+Math.random()*100+'vw;background:'+['#ffc82e','#a99bff','#41d6a0','#ff7aa8'][k%4]+';--x:'+(Math.random()*200-100)+'px;animation-delay:'+Math.random()*.3+'s';document.body.append(e);setTimeout(()=>e.remove(),2200)}}
+
+let S={d:{js:[],cs:[]}};
+try{const s=JSON.parse(localStorage.getItem('kk')||'null');if(s&&s.d&&s.d.js&&s.d.cs)S=s}catch(e){}
+const save=()=>{try{localStorage.setItem('kk',JSON.stringify(S))}catch(e){}};
+const NM={js:'JavaScript',cs:'C#'};
+const DS={js:'Язык, который оживляет сайты. Код выполняется прямо в браузере: пиши и сразу смотри результат.',cs:'Язык для игр на Unity и приложений. Он строгий: у всего есть тип. Задания проверяются по шаблону.'};
+const X={
+js:[
+{th:'let — переменную можно менять позже, const — значение фиксируется. Названия пишут латиницей без пробелов, а регистр важен: score и Score — разные переменные.',q:['Какое слово создаёт переменную, которую можно менять?',['let','const','print'],0]},
+{th:'Сравнивают операторами >, <, >=, <=, === (равно) и !== (не равно). Если условие ложно, выполняется блок после else; else можно не писать.',q:['Что выведет: if (2 > 5) { console.log("A") } else { console.log("B") }?',['A','B','Ничего'],1]},
+{th:'i++ значит «прибавить 1 к i». Цикл заканчивается, когда условие становится ложным. Если оно никогда не станет ложным, цикл зависнет.',q:['Сколько раз выполнится for (let i = 0; i < 3; i++)?',['2 раза','4 раза','3 раза'],2]},
+{th:'Параметры — входные данные функции, а return — её ответ. После return функция сразу завершается. Вызывают функцию по имени со скобками: twice(4).',q:['Что делает return?',['Выводит текст на экран','Создаёт переменную','Возвращает результат из функции'],2]}
+],
+cs:[
+{th:'Основные типы: int — целые числа, double — дробные, string — текст, bool — истина или ложь. Каждая команда заканчивается точкой с запятой.',q:['Каким типом хранят текст в C#?',['string','int','bool'],0]},
+{th:'Условие всегда в круглых скобках. Если после if несколько команд, их берут в фигурные скобки. Равенство проверяют двумя знаками ==.',q:['Как в C# проверить, что a равно b?',['a == b','a = b','a => b'],0]},
+{th:'В for три части через точку с запятой: старт, условие и шаг. Переменная i видна только внутри цикла.',q:['Что делает i++ ?',['Уменьшает i на 1','Увеличивает i на 1','Удваивает i'],1]},
+{th:'Если метод ничего не возвращает, перед именем пишут void. Параметры тоже имеют тип: int n.',q:['Какой тип у метода, который ничего не возвращает?',['int','null','void'],2]}
+]};
+
+function upd(){const s=streak();$('xp').textContent=(s?'🔥'+s+' · ':'')+'⭐ '+(xpv()-(S.spent||0));chk()}
+function run(src){const o=[];try{new Function('console',src)({log:(...a)=>o.push(a.join(' '))});return{o:o.join('\n')}}catch(e){return{o:o.join('\n'),e:e.message}}}
+
+const Z={
+js:[
+{o:'Аня 12',b:['Типы данных','В переменной может лежать текст (в кавычках), число или логическое значение true / false. Разные типы можно выводить одной командой.','let city = "Москва";\nlet temp = -5;\nlet cold = true;\nconsole.log(city, temp, cold);','Москва -5 true'],k:['let создаёт переменную, а = кладёт в неё значение','Текст пишут в кавычках, числа — без']},
+{o:'Жив',b:['Несколько условий','Когда вариантов больше двух, между if и else добавляют else if. Проверка идёт сверху вниз, срабатывает первое верное условие.','let hp = 0;\nif (hp > 5) {\n  console.log("Здоров");\n} else if (hp > 0) {\n  console.log("Ранен");\n} else {\n  console.log("Game over");\n}','Game over'],k:['Условие в скобках — это вопрос с ответом «да» или «нет»','Выполнится только один блок']},
+{o:'Привет!\nПривет!\nПривет!',b:['Накопление суммы','Цикл часто собирает результат: переменную заводят до цикла и меняют на каждом шаге.','let sum = 0;\nfor (let i = 1; i <= 4; i++) {\n  sum += i;\n}\nconsole.log(sum);','10'],k:['В for три части: старт, условие, шаг','Если условие всегда истинно, программа зависнет']},
+{o:'5',b:['Функция с условием','Внутри функции можно использовать if. Она завершится на первом сработавшем return.','function sign(n) {\n  if (n < 0) return "минус";\n  return "плюс";\n}\nconsole.log(sign(-3), sign(8));','минус плюс'],k:['Написал один раз — вызывай сколько угодно','return отдаёт результат и завершает функцию']}
+],
+cs:[
+{o:'Аня',b:['Основные типы','Перед именем пишут тип. Разные типы — разные данные: строка, целое число, логическое значение.','string city = "Москва";\nint temp = -5;\nbool cold = true;\nConsole.WriteLine(city);\nConsole.WriteLine(temp);\nConsole.WriteLine(cold);','Москва\n-5\nTrue'],k:['Тип пишут перед именем: int age = 12;','Каждая команда заканчивается точкой с запятой']},
+{o:'Жив',b:['else if','Для нескольких вариантов добавляют else if. C# проверяет условия по порядку и выполняет первое верное.','int hp = 0;\nif (hp > 5)\n    Console.WriteLine("Здоров");\nelse if (hp > 0)\n    Console.WriteLine("Ранен");\nelse\n    Console.WriteLine("Game over");','Game over'],k:['Один знак = присваивает, два знака == сравнивают','Условие всегда пишут в круглых скобках']},
+{o:'Привет!\nПривет!\nПривет!',b:['Накопление суммы','Переменную заводят до цикла и прибавляют к ней на каждом шаге.','int sum = 0;\nfor (int i = 1; i <= 4; i++)\n{\n    sum += i;\n}\nConsole.WriteLine(sum);','10'],k:['i++ увеличивает i на 1','Счётчик i существует только внутри цикла']},
+{o:'5',b:['Метод без результата','Слово void значит «ничего не возвращает»: метод просто выполняет действие.','static void Greet(string name)\n{\n    Console.WriteLine("Привет, " + name);\n}\n\nGreet("Аня");','Привет, Аня'],k:['Тип результата пишут перед именем метода','void — метод ничего не возвращает']}
+]};
+function add(g,t,x,ex,task,s,e,m,h,th,q,k,o,a,T){L[g].push({t,x,ex,task,s,e,m,h,a,test:T});X[g].push({th,q});Z[g].push({o,k})}
+const RS=(g,i)=>Z[g][i].o!=null?Z[g][i].o:run(L[g][i].ex).o;
+add('js','Строки','Строка — это текст в кавычках. Строки склеивают знаком +, а у каждой строки есть длина length.',`let name = "Аня";
+let hello = "Привет, " + name + "!";
+console.log(hello);
+console.log(hello.length);`,'Склей строки first и last через пробел и выведи результат: Ада Лавлейс.',`let first = "Ада";
+let last = "Лавлейс";
+// склей строки и выведи
+`,'Ада Лавлейс',[/\+|\$\{/],'Склей так: first + " " + last — пробел тоже строка.','Шаблонная строка в обратных кавычках вставляет переменные прямо в текст: `Привет, ${name}`. Методы строк вызывают через точку, например name.toUpperCase().',['Что вернёт "ab" + "cd"?',['Ошибку','abcd','ab cd'],1],['Склейка строк — знак +','Длина строки — свойство length']);
+add('js','Арифметика','Над числами выполняют действия + - * / и берут остаток от деления %. Порядок как в математике: сначала умножение и деление, потом сложение.',`console.log(7 + 3 * 2);
+console.log((7 + 3) * 2);
+console.log(17 % 5);`,'Вычисли, сколько минут в сутках (24 часа по 60 минут), и выведи число.',`let hours = 24;
+let minutes = 60;
+// выведи, сколько минут в сутках
+`,'1440',[/\*/],'Перемножь переменные: hours * minutes.','Остаток % удобен для проверки чётности: если n % 2 равно 0, число чётное. Деление 7 / 2 в JS даёт дробное число 3.5.',['Чему равно 10 % 3?',['3','1','0'],1],['% — остаток от деления','Скобки меняют порядок действий']);
+add('js','Логические операторы','&& значит «и», || значит «или», ! значит «не». Они объединяют условия: например, возраст подходит и билет куплен.',`let age = 15;
+let hasTicket = true;
+console.log(age >= 12 && hasTicket);
+console.log(age > 18 || hasTicket);
+console.log(!hasTicket);`,'Выведи true, если число n положительное и чётное, иначе false.',`let n = 8;
+// n положительное и чётное
+`,'true',[/&&/],'Подойдёт console.log(n > 0 && n % 2 === 0);','&& даёт true, только если верны обе части, а || — если верна хотя бы одна. Результат сравнения — значение true или false, его можно хранить в переменной.',['Что вернёт true && false?',['true','false','Ошибку'],1],['&& — оба условия, || — хотя бы одно','! меняет true на false и обратно'],undefined,[/n\s*=\s*8/,'n = 7','false']);
+add('js','Массивы','Массив хранит список значений в одной переменной. Элементы нумеруются с нуля: первый — [0], второй — [1].',`let fruits = ["яблоко", "груша", "слива"];
+console.log(fruits[0]);
+console.log(fruits.length);
+fruits.push("киви");
+console.log(fruits.length);`,'Выведи последний элемент массива colors.',`let colors = ["красный", "синий", "зелёный"];
+// выведи последний элемент
+`,'зелёный',[/colors\[/],'Последний индекс — длина минус один: colors[colors.length - 1].','Метод push добавляет элемент в конец массива, а pop убирает последний. Выйти за границы нельзя: fruits[10] вернёт undefined.',['Какой индекс у первого элемента?',['-1','1','0'],2],['Индексы начинаются с нуля','length — количество элементов']);
+add('js','Цикл while','while повторяет код, пока условие истинно. Его используют, когда заранее неизвестно, сколько раз нужно повторить.',`let n = 1;
+while (n < 20) {
+  n = n * 2;
+  console.log(n);
+}`,'Удваивай coins, пока их меньше 100, и выведи итоговое значение.',`let coins = 5;
+// удваивай, пока меньше 100
+console.log(coins);`,'160',[/while/],'while (coins < 100) { coins = coins * 2; }','Внутри while обязательно меняют переменную из условия, иначе цикл станет бесконечным. Команда break выходит из цикла досрочно.',['Когда while перестаёт повторяться?',['Через 10 повторов','Когда условие станет ложным','Никогда'],1],['Условие проверяется перед каждым повтором','Меняй переменную в цикле, чтобы не зависнуть']);
+add('js','Перебор массива','Чтобы обработать каждый элемент массива, используют цикл for...of. На каждом шаге в переменную попадает очередной элемент.',`let pets = ["кот", "пёс", "хомяк"];
+for (let pet of pets) {
+  console.log("Привет, " + pet);
+}`,'Найди сумму чисел массива nums и выведи её.',`let nums = [3, 5, 7];
+let sum = 0;
+// пройди по nums и прибавляй к sum
+console.log(sum);`,'15',[/for/],'for (let n of nums) { sum += n; }','Это сочетание массива и накопления суммы из прошлых уроков. Есть и классический вариант: for (let i = 0; i < nums.length; i++) и обращение nums[i].',['Что делает for (let x of arr)?',['Удаляет элементы arr','Сортирует arr','Перебирает элементы arr'],2],['for...of берёт элементы по очереди','Сумму накапливают в переменной до цикла']);
+add('js','Объекты','Объект хранит связанные данные под именами-ключами. Значение читают через точку: user.name.',`let user = { name: "Аня", age: 12 };
+console.log(user.name);
+user.age = 13;
+console.log(user.age);`,'Добавь объекту cat поле age со значением 3 и выведи его.',`let cat = { name: "Барсик" };
+// добавь поле age и выведи его
+`,'3',[/cat\.age\s*=\s*3/],'Напиши cat.age = 3; а потом console.log(cat.age);','Пары ключ: значение разделяют запятыми, ключи пишут без кавычек. В объекте можно хранить и функции — их называют методами.',['Как прочитать поле name у объекта user?',['user(name)','name.user','user.name'],2],['Данные хранятся парами ключ: значение','Доступ к полю — через точку']);
+add('js','Итог: FizzBuzz','Классическая задача для новичков: в ней одновременно нужны цикл, условия и остаток от деления.',`for (let i = 1; i <= 5; i++) {
+  if (i % 2 === 0) console.log("чётное " + i);
+  else console.log("нечётное " + i);
+}`,'Для чисел от 1 до 15: если число делится на 3 — выведи Fizz, на 5 — Buzz, на оба — FizzBuzz, иначе само число.',`for (let i = 1; i <= 15; i++) {
+  // твои условия здесь
+}`,'1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz\n11\nFizz\n13\n14\nFizzBuzz',[/%/],'Сначала проверь деление на 15 (оба делителя), потом на 3, потом на 5.','Порядок проверок важен: условие для 15 ставят первым, иначе сработает проверка на 3. Такую задачу часто дают на собеседованиях.',['Что проверяет i % 3 === 0?',['Что i равно 3','Что i делится на 3 без остатка','Что i больше 3'],1],['Остаток 0 значит «делится нацело»','Сначала проверяй самое строгое условие']);
+add('cs','Строки','Строка в C# имеет тип string. Строки склеивают знаком +, а интерполяция $"..." вставляет переменные прямо в текст.',`string name = "Аня";
+string hello = $"Привет, {name}!";
+Console.WriteLine(hello);
+Console.WriteLine(hello.Length);`,'Замени ___ так, чтобы программа вывела: Ада Лавлейс.',`string first = "Ада";
+string last = "Лавлейс";
+Console.WriteLine(first + ___ + last);`,'Ада Лавлейс',[/first\s*\+\s*" "\s*\+\s*last/],'Между именами нужен пробел в кавычках: " ".','У строк есть свойства и методы: Length — длина, ToUpper() — заглавные буквы. Свойства в C# пишут с большой буквы: Length, а не length.',['Каким знаком в C# склеивают строки?',['&','+','.'],1],['$"..." вставляет переменные в фигурных скобках','Length — длина строки'],'Привет, Аня!\n12');
+add('cs','Арифметика','В C# те же действия + - * / и остаток %. Важная особенность: деление двух int даёт целое число без дробной части.',`Console.WriteLine(7 + 3 * 2);
+Console.WriteLine(17 % 5);
+Console.WriteLine(7 / 2);`,'Замени ___ на действие, чтобы вывести число минут в сутках: 1440.',`int hours = 24;
+int minutes = 60;
+Console.WriteLine(hours ___ minutes);`,'1440',[/hours\s*\*\s*minutes/],'Умножение записывается знаком *.','Чтобы получить дробный результат, хотя бы одно число делают типом double: 7 / 2.0 даст 3,5. Это частая ловушка новичков.',['Что выведет Console.WriteLine(7 / 2)?',['3,5','3','4'],1],['Целые делятся нацело: 7 / 2 = 3','% — остаток от деления'],'13\n2\n3');
+add('cs','Логические операторы','В C# логические операторы такие же, как в JS: && «и», || «или», ! «не». Результат имеет тип bool.',`int age = 15;
+bool hasTicket = true;
+Console.WriteLine(age >= 12 && hasTicket);
+Console.WriteLine(!hasTicket);`,'Замени ___ на оператор: условие верно, если n положительное И чётное. Программа выведет True.',`int n = 8;
+Console.WriteLine(n > 0 ___ n % 2 == 0);`,'True',[/n\s*>\s*0\s*&&\s*n\s*%\s*2\s*==\s*0/],'«И» записывается как &&.','Значения bool выводятся как True и False с заглавной буквы. Выражения с && и || вычисляются слева направо и останавливаются, как только результат понятен.',['Какой тип у результата сравнения 3 > 2?',['bool','int','string'],0],['&& — «и», || — «или», ! — «не»','Результат — bool: True или False'],'True\nFalse');
+add('cs','Массивы','Массив в C# имеет фиксированный размер и один тип элементов. Элементы нумеруются с нуля, а длина хранится в Length.',`string[] fruits = { "яблоко", "груша", "слива" };
+Console.WriteLine(fruits[0]);
+Console.WriteLine(fruits.Length);`,'Замени ___ на индекс последнего элемента, чтобы вывести «зелёный».',`string[] colors = { "красный", "синий", "зелёный" };
+Console.WriteLine(colors[___]);`,'зелёный',[/colors\[\s*(2|colors\.Length\s*-\s*1)\s*\]/],'Индексы идут 0, 1, 2. Последний — 2.','Размер массива после создания менять нельзя. Для растущих списков есть List<string> с методом Add. Выход за границы вызывает ошибку IndexOutOfRangeException.',['Как объявить массив строк?',['array names','string names[]','string[] names'],2],['Индексы начинаются с нуля','Length — размер массива'],'яблоко\n3');
+add('cs','Цикл while','Цикл while повторяет код, пока условие верно. Он подходит, когда число повторов заранее неизвестно.',`int n = 1;
+while (n < 20)
+{
+    n = n * 2;
+    Console.WriteLine(n);
+}`,'Замени ___ на условие цикла: удваивай coins, пока их меньше 100. Выведется 160.',`int coins = 5;
+while (___)
+{
+    coins = coins * 2;
+}
+Console.WriteLine(coins);`,'160',[/while\s*\(\s*coins\s*<\s*100\s*\)/],'Условие продолжения: coins < 100.','Если условие никогда не станет ложным, цикл будет бесконечным. Команда break выходит из цикла досрочно, а continue переходит к следующему повтору.',['Когда while останавливается?',['Через 10 шагов','Когда встретит ;','Когда условие ложно'],2],['Условие проверяется перед каждым повтором','Меняй переменную внутри цикла'],'2\n4\n8\n16\n32');
+add('cs','Цикл foreach','Цикл foreach проходит по всем элементам массива по очереди — без индексов и счётчиков.',`string[] pets = { "кот", "пёс", "хомяк" };
+foreach (string pet in pets)
+{
+    Console.WriteLine("Привет, " + pet);
+}`,'Замени ___ на ключевое слово цикла, чтобы найти сумму. Выведется 15.',`int[] nums = { 3, 5, 7 };
+int sum = 0;
+___ (int n in nums)
+{
+    sum += n;
+}
+Console.WriteLine(sum);`,'15',[/foreach\s*\(\s*int\s+n\s+in\s+nums\s*\)/],'Слово для перебора коллекции — foreach.','В foreach нельзя менять сам массив, зато удобно читать элементы. Если нужен индекс, используют обычный for и обращение nums[i].',['Что делает foreach?',['Сортирует массив','Перебирает все элементы коллекции','Создаёт массив'],1],['foreach (тип элемент in массив)','Подходит для чтения, а не для изменения'],'Привет, кот\nПривет, пёс\nПривет, хомяк');
+add('cs','Классы','Класс описывает «чертёж» объекта: какие у него поля и что он умеет. Объект создают ключевым словом new.',`Cat cat = new Cat();
+cat.Name = "Барсик";
+Console.WriteLine(cat.Name);
+
+class Cat
+{
+    public string Name;
+}`,'Замени ___ так, чтобы создать объект класса Cat. Выведется Мурка.',`Cat cat = ___ Cat();
+cat.Name = "Мурка";
+Console.WriteLine(cat.Name);
+
+class Cat
+{
+    public string Name;
+}`,'Мурка',[/=\s*new\s+Cat\s*\(\s*\)/],'Объект создаёт слово new.','Поля класса помечают public, чтобы к ним был доступ снаружи. Один класс — много объектов: у каждого кота своё имя. Это основа объектно-ориентированного программирования.',['Какое слово создаёт объект?',['make','new','create'],1],['Класс — чертёж, объект — его экземпляр','Поля читают через точку: cat.Name'],'Барсик');
+add('cs','Итог: FizzBuzz','Классическая задача для новичков: в ней одновременно нужны цикл, условия и остаток от деления.',`for (int i = 1; i <= 5; i++)
+{
+    if (i % 2 == 0)
+        Console.WriteLine("чётное " + i);
+    else
+        Console.WriteLine("нечётное " + i);
+}`,'Замени ___ на условие, которое проверяет делимость и на 3, и на 5. Программа решит FizzBuzz для чисел 1–15.',`for (int i = 1; i <= 15; i++)
+{
+    if (___)
+        Console.WriteLine("FizzBuzz");
+    else if (i % 3 == 0)
+        Console.WriteLine("Fizz");
+    else if (i % 5 == 0)
+        Console.WriteLine("Buzz");
+    else
+        Console.WriteLine(i);
+}`,'1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz\n11\nFizz\n13\n14\nFizzBuzz',[/i\s*%\s*15\s*==\s*0|i\s*%\s*3\s*==\s*0\s*&&\s*i\s*%\s*5\s*==\s*0/],'Достаточно i % 15 == 0 или два условия через &&.','Порядок проверок важен: условие для обоих делителей идёт первым, иначе сработает проверка на 3. Такую задачу часто дают на собеседованиях.',['Что проверяет i % 3 == 0?',['Что i равно 3','Что i больше 3','Что i делится на 3 без остатка'],2],['Остаток 0 значит «делится нацело»','Сначала проверяй самое строгое условие'],'нечётное 1\nчётное 2\nнечётное 3\nчётное 4\nнечётное 5');
+add('js','Методы строк','У строк есть встроенные методы: toUpperCase() делает буквы заглавными, includes() проверяет, есть ли в строке фрагмент, slice() вырезает часть.',`let s = "Привет, мир";
+console.log(s.toUpperCase());
+console.log(s.includes("мир"));
+console.log(s.slice(0, 6));`,'Выведи слово word заглавными буквами, а затем его первые три буквы.',`let word = "программа";
+// выведи заглавными, затем первые три буквы
+`,'ПРОГРАММА\nпро',[/toUpperCase/,/slice|substring/],'word.toUpperCase() и word.slice(0, 3)','Методы не меняют исходную строку, а возвращают новую: чтобы сохранить результат, запиши его в переменную. Индексы в slice считаются с нуля, а конечный индекс в результат не входит.',['Что вернёт "abc".slice(0, 2)?',['abc','ab','bc'],1],['Методы строк возвращают новую строку','slice(начало, конец) не включает конец']);
+add('js','Методы массивов','Массивы умеют многое: push добавляет в конец, pop удаляет последний, includes проверяет наличие, join склеивает элементы в строку.',`let a = [1, 2, 3];
+a.push(4);
+a.pop();
+console.log(a.length);
+console.log(a.includes(2));
+console.log(a.join("-"));`,'Добавь в массив nums число 9 и выведи элементы через запятую с пробелом.',`let nums = [4, 7];
+// добавь 9 и выведи элементы через ", "
+`,'4, 7, 9',[/push/,/join/],'nums.push(9); console.log(nums.join(", "));','join принимает разделитель и возвращает одну строку. Чтобы получить точный вывод, массив лучше собирать в строку через join, а не выводить целиком.',['Какой метод убирает последний элемент массива?',['push','join','pop'],2],['push добавляет, pop удаляет с конца','join превращает массив в строку']);
+add('js','Вложенные циклы','Цикл можно вложить в другой: внешний делает шаг, а внутренний проходит целиком. Так строят таблицы и узоры.',`for (let i = 1; i <= 3; i++) {
+  let row = "";
+  for (let j = 1; j <= 3; j++) {
+    row += i * j + " ";
+  }
+  console.log(row);
+}`,'Выведи три строки: в первой одна звезда, во второй две, в третьей три (*, **, ***).',`for (let i = 1; i <= 3; i++) {
+  // добавь внутренний цикл
+}`,'*\n**\n***',[/for[\s\S]*for/],'Внутри внешнего цикла собери строку: for (let j = 0; j < i; j++) { row += "*"; }','Всего шагов внутреннего цикла — произведение повторов: 3 × 3 = 9. Переменные во вложенных циклах называют по-разному (i, j), чтобы не запутаться.',['Сколько раз выполнится тело внутреннего цикла: i < 3, j < 4?',['7','12','3'],1],['Внутренний цикл проходит целиком на каждом шаге внешнего','Счётчикам дают разные имена: i, j']);
+add('js','Конструкция switch','switch выбирает ветку по значению переменной. Он заменяет длинную цепочку else if, когда одно значение сравнивают с несколькими вариантами.',`let day = 3;
+switch (day) {
+  case 1:
+    console.log("Понедельник");
+    break;
+  case 3:
+    console.log("Среда");
+    break;
+  default:
+    console.log("Другой день");
+}`,'Допиши switch: для цвета "red" выведи Стоп, для "green" — Иди, для остальных — Жди.',`let color = "green";
+switch (color) {
+  // твои case
+}`,'Иди',[/case/],'case "red": console.log("Стоп"); break; и так же для green, в конце default.','Без break выполнение «проваливается» в следующую ветку — частая ошибка новичков. Ветка default срабатывает, если ни один case не подошёл.',['Что произойдёт, если забыть break?',['Программа остановится','Выполнится и следующая ветка','Ничего'],1],['break завершает ветку','default — запасной вариант'],undefined,[/color\s*=\s*"green"/,'color = "blue"','Жди']);
+add('js','Математика','Объект Math даёт готовые функции: Math.max и Math.min находят наибольшее и наименьшее, Math.floor округляет вниз, Math.sqrt извлекает корень.',`console.log(Math.max(3, 9, 5));
+console.log(Math.floor(7.8));
+console.log(Math.sqrt(49));
+console.log(Math.round(2.5));`,'Выведи наименьшее из чисел 12, 5, 8, а затем корень из 81.',`// используй Math.min и Math.sqrt
+`,'5\n9',[/Math\.min/,/Math\.sqrt/],'console.log(Math.min(12, 5, 8)); console.log(Math.sqrt(81));','Math.random() даёт случайное число от 0 до 1; чтобы получить целое от 1 до 6, пишут Math.floor(Math.random() * 6) + 1. Math.round округляет до ближайшего целого.',['Что вернёт Math.floor(4.9)?',['5','4','4.9'],1],['Math.max и Math.min принимают любое число аргументов','floor округляет вниз, round — до ближайшего']);
+add('js','Ошибки: try/catch','Если в коде происходит ошибка, программа останавливается. Конструкция try/catch перехватывает ошибку и позволяет продолжить работу.',`try {
+  let x = null;
+  console.log(x.length);
+} catch (e) {
+  console.log("Поймали ошибку");
+}
+console.log("Программа жива");`,'Допиши catch: при ошибке выведи Ошибка, а после блока — Конец.',`try {
+  undefinedFunction();
+}
+// допиши catch и выведи «Конец»
+`,'Ошибка\nКонец',[/catch/],'catch (e) { console.log("Ошибка"); } а после блока — console.log("Конец");','В catch попадает объект ошибки: e.message хранит её описание. Блок finally выполняется всегда — и при ошибке, и без неё.',['Когда выполняется блок catch?',['Всегда','Только при ошибке в try','Никогда'],1],['try — пробуем, catch — ловим','finally выполняется в любом случае']);
+add('js','Массив объектов','Реальные данные — это обычно список объектов: например, ученики с именем и баллами. Их перебирают циклом и читают поля через точку.',`let users = [
+  { name: "Аня", score: 80 },
+  { name: "Боря", score: 65 }
+];
+for (let u of users) {
+  console.log(u.name + ": " + u.score);
+}`,'Посчитай сумму оценок score всех учеников и выведи её.',`let students = [
+  { name: "Аня", score: 90 },
+  { name: "Боря", score: 70 },
+  { name: "Вера", score: 80 }
+];
+let total = 0;
+// пройди по students
+console.log(total);`,'240',[/for|forEach|reduce/],'for (let s of students) { total += s.score; }','К полю конкретного элемента обращаются так: students[0].name. Такая структура лежит в основе JSON — формата обмена данными в интернете.',['Как прочитать оценку первого ученика?',['students.score[0]','students[0].score','students(0).score'],1],['Элементы массива могут быть объектами','Доступ: массив[индекс].поле']);
+add('js','Итог: палиндром','Палиндром читается одинаково слева направо и справа налево: «шалаш», «топот». В этой задаче сходятся строки, массивы и условия.',`let w = "шалаш";
+let rev = w.split("").reverse().join("");
+console.log(rev);
+console.log(w === rev);`,'Напиши функцию isPal(s): она возвращает true, если строка — палиндром.',`function isPal(s) {
+  // верни true или false
+}`,'true false',[/return/],'Переверни строку: s.split("").reverse().join("") и сравни с s через ===.','Метод split("") разбивает строку на массив символов, reverse() переворачивает массив, а join("") собирает обратно. Это цепочка методов: каждый шаг работает с результатом предыдущего.',['Что делает split("")?',['Удаляет пробелы','Разбивает строку на символы','Переворачивает строку'],1],['Цепочка методов: split → reverse → join','Строки сравнивай через ==='],undefined,undefined,'console.log(isPal("топот"), isPal("слово"));');
+add('cs','Методы строк','У строки в C# есть методы: ToUpper() делает буквы заглавными, Contains() ищет фрагмент, Substring() вырезает часть.',`string s = "Привет, мир";
+Console.WriteLine(s.ToUpper());
+Console.WriteLine(s.Contains("мир"));
+Console.WriteLine(s.Substring(0, 6));`,'Замени ___ на метод, чтобы вывести слово заглавными буквами: ПРОГРАММА.',`string word = "программа";
+Console.WriteLine(word.___());`,'ПРОГРАММА',[/word\.ToUpper\s*\(\s*\)/],'Метод называется ToUpper.','Substring(начало, длина) принимает длину, а не конечный индекс — в отличие от slice в JS. Строки в C# неизменяемы: методы возвращают новую строку.',['Что делает Contains("мир")?',['Удаляет фрагмент','Проверяет, есть ли фрагмент в строке','Заменяет фрагмент'],1],['Substring(начало, длина)','Методы возвращают новую строку'],'ПРИВЕТ, МИР\nTrue\nПривет');
+add('cs','Списки List','Список List<T> умеет расти: Add добавляет элемент, Remove удаляет, а Count показывает количество. В современных проектах нужное пространство имён подключено по умолчанию.',`List<int> a = new List<int> { 1, 2, 3 };
+a.Add(4);
+a.Remove(2);
+Console.WriteLine(a.Count);
+Console.WriteLine(a.Contains(3));`,'Замени ___ на метод добавления, чтобы в списке стало 3 числа.',`List<int> nums = new List<int> { 4, 7 };
+nums.___(9);
+Console.WriteLine(nums.Count);`,'3',[/nums\.Add\s*\(\s*9\s*\)/],'Добавляет элемент метод Add.','У массива длина Length, у списка — Count: это частая путаница. Списки удобнее массивов, когда размер заранее неизвестен.',['Как узнать количество элементов списка?',['Length()','Size','Count'],2],['Add добавляет, Remove удаляет','У списка Count, у массива Length'],'3\nTrue');
+add('cs','Вложенные циклы','Цикл внутри цикла: внешний делает шаг, а внутренний проходит целиком. Так строят таблицы и узоры.',`for (int i = 1; i <= 3; i++)
+{
+    string row = "";
+    for (int j = 1; j <= 3; j++)
+    {
+        row += i * j + " ";
+    }
+    Console.WriteLine(row);
+}`,'Замени ___ так, чтобы внутренний цикл выводил столько звёзд, какой номер у строки: *, **, ***.',`for (int i = 1; i <= 3; i++)
+{
+    string row = "";
+    for (int j = 1; j ___ i; j++)
+    {
+        row += "*";
+    }
+    Console.WriteLine(row);
+}`,'*\n**\n***',[/j\s*<=\s*i/],'Нужно «меньше или равно»: j <= i.','Всего шагов внутреннего цикла — произведение повторов: 3 × 3 = 9. Строки в C# можно склеивать через +=.',['Сколько раз выполнится тело внутреннего цикла: i < 3, j < 4?',['7','3','12'],2],['Внутренний цикл проходит целиком на каждом шаге внешнего','Счётчикам дают разные имена: i, j'],'1 2 3 \n2 4 6 \n3 6 9 ');
+add('cs','Конструкция switch','switch выбирает ветку по значению переменной. Он заменяет длинную цепочку else if, когда одно значение сравнивают с несколькими вариантами.',`int day = 3;
+switch (day)
+{
+    case 1:
+        Console.WriteLine("Понедельник");
+        break;
+    case 3:
+        Console.WriteLine("Среда");
+        break;
+    default:
+        Console.WriteLine("Другой день");
+        break;
+}`,'Замени ___ на ключевое слово, которое завершает ветку case. Выведется Иди.',`string color = "green";
+switch (color)
+{
+    case "red":
+        Console.WriteLine("Стоп");
+        ___;
+    case "green":
+        Console.WriteLine("Иди");
+        break;
+    default:
+        Console.WriteLine("Жди");
+        break;
+}`,'Иди',[/case\s+"red"\s*:\s*Console\.WriteLine\("Стоп"\);\s*break\s*;/],'Каждая ветка в C# обязана заканчиваться словом break.','В отличие от JS, C# не позволяет «проваливаться» в следующую ветку: без break (или return) код не скомпилируется. Ветка default срабатывает, если ни один case не подошёл.',['Что будет, если забыть break в C#?',['Выполнится следующая ветка','Ошибка компиляции','Ничего'],1],['Каждая ветка заканчивается break','default — запасной вариант'],'Среда');
+add('cs','Математика','Класс Math содержит готовые методы: Math.Max и Math.Min находят наибольшее и наименьшее, Math.Sqrt извлекает корень, Math.Abs возвращает модуль.',`Console.WriteLine(Math.Max(3, 9));
+Console.WriteLine(Math.Abs(-7));
+Console.WriteLine(Math.Sqrt(49));
+Console.WriteLine(Math.Floor(7.8));`,'Замени ___ на метод, чтобы вывести наименьшее из двух чисел: 5.',`Console.WriteLine(Math.___(12, 5));`,'5',[/Math\.Min\s*\(\s*12\s*,\s*5\s*\)/],'Наименьшее находит Math.Min.','Имена методов в C# пишут с большой буквы: Max, а не max. Math.Sqrt и Math.Floor возвращают тип double — дробное число.',['Какой метод вернёт модуль числа?',['Math.Sqrt','Math.Abs','Math.Mod'],1],['Методы Math пишут с большой буквы','Sqrt и Floor возвращают double'],'9\n7\n7\n7');
+add('cs','Исключения','Если в программе происходит ошибка, возникает исключение. Конструкция try/catch перехватывает его, и программа продолжает работу.',`try
+{
+    int[] a = { 1, 2 };
+    Console.WriteLine(a[5]);
+}
+catch (Exception e)
+{
+    Console.WriteLine("Поймали ошибку");
+}
+Console.WriteLine("Программа жива");`,'Замени ___ на ключевое слово, которое перехватывает исключение. Выведется Ошибка.',`try
+{
+    int x = int.Parse("abc");
+}
+___ (Exception e)
+{
+    Console.WriteLine("Ошибка");
+}`,'Ошибка',[/catch\s*\(\s*Exception\s+e\s*\)/],'Перехватывает исключение слово catch.','Блок finally выполняется всегда — и при ошибке, и без неё. У исключения есть свойство Message с описанием ошибки.',['Когда выполняется блок catch?',['Всегда','Никогда','Только при исключении в try'],2],['try — пробуем, catch — ловим','finally выполняется в любом случае'],'Поймали ошибку\nПрограмма жива');
+add('cs','Список объектов','Реальные данные — это список объектов: например, ученики с именем и баллами. Их перебирают циклом и читают поля через точку.',`var users = new List<User>
+{
+    new User { Name = "Аня", Score = 80 },
+    new User { Name = "Боря", Score = 65 }
+};
+foreach (var u in users)
+{
+    Console.WriteLine(u.Name + ": " + u.Score);
+}
+
+class User
+{
+    public string Name;
+    public int Score;
+}`,'Замени ___ на поле объекта, чтобы вывести сумму оценок: 240.',`var list = new List<Student>
+{
+    new Student { Score = 90 },
+    new Student { Score = 70 },
+    new Student { Score = 80 }
+};
+int total = 0;
+foreach (var s in list)
+{
+    total += s.___;
+}
+Console.WriteLine(total);
+
+class Student
+{
+    public int Score;
+}`,'240',[/total\s*\+=\s*s\.Score\s*;/],'Поле называется Score.','Слово var позволяет компилятору самому определить тип переменной. Класс с полями — удобная «карточка» для хранения связанных данных.',['Что делает слово var?',['Создаёт переменную любого типа во время работы','Позволяет компилятору определить тип','Объявляет константу'],1],['Список объектов — основа работы с данными','var — тип определяет компилятор'],'Аня: 80\nБоря: 65');
+add('cs','Итог: палиндром','Палиндром читается одинаково слева направо и справа налево: «шалаш», «топот». В этой задаче сходятся строки, массивы и условия.',`string w = "шалаш";
+char[] arr = w.ToCharArray();
+Array.Reverse(arr);
+string rev = new string(arr);
+Console.WriteLine(rev);
+Console.WriteLine(w == rev);`,'Замени ___ на метод, который переворачивает массив символов. Выведется True.',`string w = "топот";
+char[] arr = w.ToCharArray();
+Array.___(arr);
+Console.WriteLine(w == new string(arr));`,'True',[/Array\.Reverse\s*\(\s*arr\s*\)/],'Метод называется Reverse.','ToCharArray превращает строку в массив символов, а new string(...) собирает строку обратно. Сравнение строк через == в C# сравнивает их содержимое.',['Что делает ToCharArray()?',['Удаляет пробелы','Превращает строку в массив символов','Переводит в верхний регистр'],1],['Цепочка: строка → массив → переворот → строка','== сравнивает содержимое строк'],'шалаш\nTrue');
+function hl(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/(\/\/.*)|("[^"]*")|\b(let|const|if|else|for|while|function|return|int|string|bool|double|void|static)\b|\b(\d+)\b|\b(console|Console)\b/g,(m,c,q,k,n)=>'<span class="'+(c?'c':q?'s':k?'k':n?'n':'o')+'">'+m+'</span>')}
+function play(el,t,slow){const a=t.split('\n'),id=el._p=(el._p||0)+1;let k=0;el.textContent='';
+ (function n(){if(el._p!==id||k>=a.length)return;const d=document.createElement('div');d.textContent='▸ '+a[k++];el.append(d);if(slow&&!RM)setTimeout(n,380);else n()})()}
+function blk(host,code,res){
+ const w=document.createElement('div');w.className='ex';
+ w.innerHTML='<div class="bar"><i></i><i></i><i></i><button class="mini">▶ Запустить</button></div><pre></pre><div class="res"><b>Результат</b><div></div></div>';
+ w.querySelector('pre').innerHTML=hl(code);
+ const o=w.querySelector('.res div'),go=()=>play(o,res,1);
+ play(o,res);w.querySelector('button').onclick=go;host.append(w);return go}
+function sp(n){[...$('sp').children].forEach((b,k)=>b.classList.toggle('on',k<n))}
+function out(t){$('out').hidden=false;play($('out').querySelector('.res div'),t||'(пусто)')}
+function say(c,t){buddy(c);$('msg').className=c;$('msg').textContent=t;$('st').hidden=true;if(c==='ok'&&/^[✅🎉]/u.test(t)){void $('st').offsetWidth;$('st').hidden=false}}
+function course0(g){
+ const d=S.d[g],n=Math.max(0,L[g].findIndex((_,k)=>!d.includes(k))),all=d.length===L[g].length;
+ document.body.dataset.l=g;$('cn').textContent=NM[g];$('ct').textContent='Курс: '+NM[g];$('cd').textContent=DS[g];
+ $('pb').innerHTML=L[g].map((_,k)=>'<i class="'+(d.includes(k)?'on':'')+'"></i>').join('');
+ $('cl').innerHTML='';
+ L[g].forEach((q,k)=>{const a=document.createElement('a');a.className='ls';a.style.setProperty('--d',k*.08+'s');a.href='#'+g+'-'+(k+1);a.innerHTML='<b></b><span></span><em></em>';a.children[0].textContent=k+1;a.children[1].textContent=q.t;a.children[2].textContent=d.includes(k)?'ЗАЧЁТ':'открыть';if(d.includes(k))a.children[2].className='stamp';$('cl').append(a)});
+ $('cont').textContent=all?'Пройти заново':d.length?'Продолжить: урок '+(n+1):'Начать первый урок';
+ $('cont').onclick=()=>{location.hash=g+'-'+(all?1:n+1)};
+}
+
+const CFG={free:0,plans:{js:{n:'JavaScript',p:0},cs:{n:'C#',p:0},all:{n:'Всё',p:0}},promos:{}};
+const DON={link:'',card:'',holder:''};
+S.pro=S.pro||{};
+const has=g=>true;
+const fmt=p=>p.toLocaleString('ru-RU')+' ₽';
+const VW=['home','course','lesson','theory','me','cert','prac','shop','sup','about'];
+const V=k=>VW.forEach(x=>$('v-'+x).hidden=x!==k);
+const OUT={
+js:['Хранить данные в переменных, строках, массивах и объектах','Писать условия и циклы, чтобы программа сама принимала решения','Создавать функции и не повторять один и тот же код','Решать классические задачи вроде FizzBuzz','Запускать и проверять код прямо в браузере, без установки программ'],
+cs:['Понимать типы данных и объявлять переменные в C#','Писать условия и циклы for, while и foreach','Создавать методы и работать с массивами','Описывать свои классы и создавать объекты','Решить задачу FizzBuzz и подготовиться к Unity и .NET']};
+const ACH=[
+['👣','Первый шаг','Пройди первый урок',()=>S.d.js.length+S.d.cs.length>0],
+['🎒','Бесплатный старт','Пройди 4 урока',()=>S.d.js.length+S.d.cs.length>=4],
+['🔀','Два языка','Пройди урок и в JavaScript, и в C#',()=>S.d.js.length>0&&S.d.cs.length>0],
+['🏔️','Полпути','Пройди 12 уроков',()=>S.d.js.length+S.d.cs.length>=12],
+['🟨','Выпускник JavaScript','Пройди весь курс JavaScript',()=>S.d.js.length===L.js.length],
+['🟪','Выпускник C#','Пройди весь курс C#',()=>S.d.cs.length===L.cs.length]];
+function course(g){
+ course0(g);
+ document.querySelectorAll('#cl a').forEach((a,k)=>{const e=a.children[2];if(e.className==='stamp')return;const lk=k>=CFG.free&&!has(g);e.textContent='открыть';a.classList.toggle('lock',lk);if(L[g][k].tk&&!L[g][k-1].tk)a.before(el('h3','Задачник: '+(L[g].length-k)+' задач для закрепления'))});
+ $('fc').innerHTML='';(()=>{const nt=L[g].filter(x=>x.tk).length,nl=L[g].length-nt;return[nl+' уроков',nt+' задач','≈ '+Math.round((nl*20+nt*8)/60)+' ч обучения','сертификат']})().forEach(s=>$('fc').append(el('span',s)));
+ $('lr').innerHTML='';OUT[g].forEach(s=>$('lr').append(el('li',s)));
+ const bx=$('buy');bx.innerHTML='';
+ if(!has(g)){const b=el('button','Открыть все уроки · '+fmt(PR(g)),'big pri shine');b.onclick=()=>{location.hash='pricing'};bx.append(b)}
+ else if(S.d[g].length===L[g].length){const b=el('button','🎓 Получить сертификат','big pri shine');b.onclick=()=>{location.hash='cert-'+g};bx.append(b)}{const d=el('button','❤ Нравится курс? Поддержать проект');d.onclick=()=>{location.hash='support'};bx.append(d)}}
+function me0(){
+ const n=S.d.js.length+S.d.cs.length,xp=xpv(),c=$('mc'),inp=el('input'),up=el('button','❤ Поддержать проект','pri');
+ c.innerHTML='';inp.placeholder='Как тебя зовут?';inp.value=S.name||'';inp.oninput=()=>{S.name=inp.value;save()};up.onclick=()=>{location.hash='pricing'};
+ const acc=S.pro.all?'полный':[S.pro.js&&'JavaScript',S.pro.cs&&'C#'].filter(Boolean).join(' + ')||'бесплатный';
+ c.append(el('h3','Привет!'),inp,el('p','⭐ '+xp+' XP · уровень '+(Math.floor(xp/40)+1)+' · пройдено '+n+' из '+(L.js.length+L.cs.length)+' заданий'),up);
+ $('ach').innerHTML='';
+ ACH.forEach(a=>{const d=el('div','','card ach1'+(a[3]()?'':' off'));d.append(el('span',a[0],'ico'),el('b',a[1]),el('p',a[2]),el('p',a[3]()?'✓ получено · +15 очков':'награда: +15 очков','mu'));$('ach').append(d)})}
+function cert(g){
+ const b=$('cb');b.innerHTML='';
+ if(!(has(g)&&S.d[g].length===L[g].length)){b.append(el('p','Сертификат откроется после прохождения всех '+L[g].length+' заданий курса «'+NM[g]+'».'));const t=el('button','К курсу','pri');t.onclick=()=>{location.hash=g};b.append(t);return}
+ S.cd=S.cd||{};S.cd[g]=S.cd[g]||new Date().toISOString().slice(0,10);save();
+ const inp=el('input','','noprint'),c=el('div','','cert'),nm=el('h2',S.name||'Имя Фамилия');
+ inp.placeholder='Твоё имя для сертификата';inp.value=S.name||'';inp.oninput=()=>{S.name=inp.value;nm.textContent=S.name||'Имя Фамилия';save()};
+ c.append(el('div','СЕРТИФИКАТ','cp'),el('p','подтверждает, что'),nm,el('p','успешно прошёл(ла) курс «Основы '+NM[g]+'»: '+L[g].length+' заданий'),el('span','ЗАЧЁТ','stamp'),el('p','Дата: '+new Date(S.cd[g]).toLocaleDateString('ru-RU')+' · № КК-'+g.toUpperCase()+'-'+S.cd[g].replace(/-/g,''),'mu'));
+ b.append(inp,c,el('p','Чтобы сохранить сертификат в PDF, открой печать в браузере (Ctrl+P).','mu noprint'))}
+OUT.js.push('Работать со строками, массивами и функциями Math','Обрабатывать ошибки и собрать мини-проект');
+OUT.cs.push('Использовать списки List и конструкцию switch','Обрабатывать исключения и собрать мини-проект');
+S.pr=S.pr||{};
+CFG.promos={'START10':10,'FRIEND20':20};
+const PR=k=>Math.round(CFG.plans[k].p*(100-(S.disc||0))/100);
+const RK=['Новичок','Ученик','Кодер','Практик','Мастер','Легенда'];
+const prn=()=>Object.values(S.pr).reduce((a,b)=>a+b.ok,0);
+const xpv=()=>(S.d.js.length+S.d.cs.length)*10+prx()+(S.bonus||0);
+const today=()=>new Date().toISOString().slice(0,10);
+function mark(){S.days=S.days||[];const t=today();if(!S.days.includes(t)){S.days.push(t);S.bonus=(S.bonus||0)+5;save();showToast('📅 +5 очков за первую активность дня')}}
+function streak(){const d=S.days||[],f=x=>x.toISOString().slice(0,10);let n=0,t=new Date();if(!d.includes(f(t)))t=new Date(t-864e5);for(;d.includes(f(t));t=new Date(t-864e5))n++;return n}
+function showToast(t,go){const e=$('toast');e.dataset.go=go||'';e.style.cursor=go?'pointer':'';e.textContent=t;e.hidden=false;e.style.animation='none';void e.offsetWidth;e.style.animation='';clearTimeout(showToast.t);showToast.t=setTimeout(()=>{e.hidden=true},4200)}
+ACH.push(
+['🔥','Серия 3 дня','Занимайся три дня подряд',()=>streak()>=3],
+['🧩','Разминка','Реши 10 задач в тренажёре',()=>prn()>=10],
+['🎯','Снайпер','Реши 50 задач в тренажёре',()=>prn()>=50],
+['🏹','Серия 5','Реши 5 задач подряд без ошибок',()=>(S.best||0)>=5],
+['📚','Теоретик','Загляни в раздел «Теория»',()=>!!S.seenTh],
+['🌙','Смена декораций','Переключи тему оформления',()=>!!S.themeUsed],
+['🎓','Двойной диплом','Пройди оба курса целиком',()=>S.d.js.length===L.js.length&&S.d.cs.length===L.cs.length],
+['❤','Друг проекта','Загляни на страницу поддержки',()=>!!S.seenSup],
+['💎','Мастер модулей','Реши по 3 задачи в 4 разных модулях',()=>Object.values(S.pr).filter(x=>x.ok>=3).length>=4],
+['🚀','Двадцатка','Пройди 20 уроков',()=>S.d.js.length+S.d.cs.length>=20]);
+function chk(){if(!S.supAsk&&S.d.js.length+S.d.cs.length>=5){S.supAsk=1;save();setTimeout(()=>showToast('❤ Нравится сайт? Его можно поддержать донатом','support'),4500)}const e=ACH.filter(a=>a[3]()).map(a=>a[1]),rk=Math.min(5,Math.floor(xpv()/60));if(S.rk==null)S.rk=rk;else if(rk>S.rk){S.rk=rk;save();showToast('🎖 Новое звание: '+RK[rk])}
+ if(!S.got){S.got=e;save();return}
+ const n=e.filter(x=>!S.got.includes(x));if(n.length){S.got=e;S.bonus=(S.bonus||0)+15*n.length;save();showToast('🏆 Достижение: '+n.join(', ')+' · +'+15*n.length+' очков','achievements')}}
+if(S.theme)document.documentElement.dataset.theme=S.theme;
+$('tg').onclick=()=>{const d=document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'),t=d==='dark'?'light':'dark';document.documentElement.dataset.theme=t;S.theme=t;S.themeUsed=1;save();chk()};
+function me(){me0();
+ $('mc').append(el('p','🔥 Серия дней: '+streak()+' · лучшая серия в тренажёре: '+(S.best||0)+' · звание: '+RK[Math.min(5,Math.floor(xpv()/60))]));
+ $('ah').textContent='Достижения: '+ACH.filter(a=>a[3]()).length+' из '+ACH.length;const k=$('sk');k.innerHTML='';$('mc').append(el('p','💰 Очки на счёте: '+(xpv()-(S.spent||0))+' — потратить их можно в магазине'));
+ ['js','cs'].forEach(g=>PM[g].forEach((x,i)=>{const s={ok:[1,2,3].reduce((a,l)=>a+(S.pr[pk(g,i,l)]||{ok:0}).ok,0)},r=el('div','','skill'),mt=el('div','','meter');mt.append(el('i'));mt.firstChild.style.width=Math.min(100,s.ok*10)+'%';r.append(el('span',NM[g]+' · '+x.t),mt,el('em',s.ok+' зад.'));k.append(r)}))}
+let seed=1;
+function rnd(){seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}
+const R=(a,b)=>a+Math.floor(rnd()*(b-a+1)),PK=a=>a[R(0,a.length-1)];
+const WD=['программа','переменная','клавиатура','функция','массив','браузер'],NMS=['Аня','Борис','Вера','Глеб','Дима'];
+const J=(q,s,sol,t)=>({q,s,sol,t}),C=(code,ans)=>({q:'Что выведет программа?',code,ans:String(ans)});
+const PM={
+js:[
+{t:'Переменные',g:[()=>{const a=R(2,9),b=R(2,9);return J(`Создай переменные a = ${a} и b = ${b}, выведи их сумму.`,'',`let a=${a},b=${b};console.log(a+b);`)},()=>{const n=PK(NMS),y=R(8,16);return J(`Создай переменные name = "${n}" и age = ${y} и выведи их одной командой console.log.`,'',`let name="${n}",age=${y};console.log(name,age);`)}]},
+{t:'Условия',g:[()=>{const n=R(1,99);return J(`Число n = ${n}. Выведи «чётное», если оно чётное, и «нечётное», если нечётное.`,`let n = ${n};\n`,`let n=${n};console.log(n%2===0?"чётное":"нечётное");`)},()=>{const a=R(1,99),b=R(1,99);return J(`Даны a = ${a} и b = ${b}. Выведи большее из них.`,`let a = ${a};\nlet b = ${b};\n`,`let a=${a},b=${b};console.log(Math.max(a,b));`)}]},
+{t:'Циклы',g:[()=>{const n=R(3,9);return J(`Выведи числа от 1 до ${n}, каждое с новой строки.`,'',`for(let i=1;i<=${n};i++)console.log(i);`)},()=>{const n=R(4,12);return J(`Выведи сумму чисел от 1 до ${n}.`,'',`let s=0;for(let i=1;i<=${n};i++)s+=i;console.log(s);`)}]},
+{t:'Функции',g:[()=>{const k=R(2,9);return J(`Напиши функцию f(n), которая возвращает n * ${k}.`,'function f(n) {\n  \n}',`function f(n){return n*${k}}`,'console.log(f(7), f(10));')},()=>{const x=[R(1,9),R(1,9),R(1,9)];return J('Напиши функцию max3(a, b, c), которая возвращает наибольшее из трёх чисел.','function max3(a, b, c) {\n  \n}','function max3(a,b,c){return Math.max(a,b,c)}',`console.log(max3(${x}), max3(9, 2, 4));`)}]},
+{t:'Строки',g:[()=>{const w=PK(WD);return J(`Дана строка s = "${w}". Выведи её длину.`,`let s = "${w}";\n`,`let s="${w}";console.log(s.length);`)},()=>{const w=PK(WD);return J(`Выведи слово "${w}" заглавными буквами.`,`let s = "${w}";\n`,`let s="${w}";console.log(s.toUpperCase());`)}]},
+{t:'Арифметика',g:[()=>{const a=R(20,99),b=R(3,9);return J(`Выведи остаток от деления ${a} на ${b}.`,'',`console.log(${a}%${b});`)},()=>{const h=R(2,9);return J(`Сколько секунд в ${h} часах? Выведи число.`,'',`console.log(${h}*3600);`)}]},
+{t:'Логика',g:[()=>{const x=R(1,70);return J(`Дано x = ${x}. Выведи true, если x больше 10 и меньше 50, иначе false.`,`let x = ${x};\n`,`let x=${x};console.log(x>10&&x<50);`)},()=>{const n=R(10,99),d=R(2,7);return J(`Выведи true, если число ${n} делится на ${d} без остатка, иначе false.`,'',`console.log(${n}%${d}===0);`)}]},
+{t:'Массивы',g:[()=>{const a=[R(1,9),R(10,19),R(20,29),R(30,39)];return J(`Дан массив [${a}]. Выведи его первый и последний элементы через пробел.`,`let arr = [${a}];\n`,`let arr=[${a}];console.log(arr[0],arr[arr.length-1]);`)},()=>{const a=[R(1,9),R(1,9),R(1,9),R(1,9)];return J(`Найди сумму элементов массива [${a}] и выведи её.`,`let arr = [${a}];\n`,`let arr=[${a}];let s=0;for(let x of arr)s+=x;console.log(s);`)}]}
+],
+cs:[
+{t:'Переменные',g:[()=>{const a=R(2,9),b=R(2,9);return C(`int a = ${a};\nint b = ${b};\na = a + b;\nConsole.WriteLine(a);`,a+b)}]},
+{t:'Условия',g:[()=>{const n=R(1,99);return C(`int n = ${n};\nif (n % 2 == 0)\n    Console.WriteLine("чётное");\nelse\n    Console.WriteLine("нечётное");`,n%2?'нечётное':'чётное')}]},
+{t:'Циклы',g:[()=>{const n=R(3,9);return C(`int sum = 0;\nfor (int i = 1; i <= ${n}; i++)\n{\n    sum += i;\n}\nConsole.WriteLine(sum);`,n*(n+1)/2)}]},
+{t:'Методы',g:[()=>{const k=R(2,9),a=R(2,9);return C(`static int F(int n)\n{\n    return n * ${k};\n}\n\nConsole.WriteLine(F(${a}));`,k*a)}]},
+{t:'Строки',g:[()=>{const w=PK(WD);return C(`string s = "${w}";\nConsole.WriteLine(s.Length);`,w.length)}]},
+{t:'Арифметика',g:[()=>{const a=R(20,99),b=R(3,9),d=rnd()<.5;return C(`Console.WriteLine(${a} ${d?'/':'%'} ${b});`,d?Math.floor(a/b):a%b)}]},
+{t:'Логика',g:[()=>{const x=R(1,70);return C(`int x = ${x};\nConsole.WriteLine(x > 10 && x < 50);`,x>10&&x<50?'True':'False')}]},
+{t:'Массивы',g:[()=>{const a=[R(1,9),R(10,19),R(20,29)],i=R(0,2);return C(`int[] arr = { ${a} };\nConsole.WriteLine(arr[${i}] + arr.Length);`,a[i]+3)}]}
+]};
+let PS={st:0};
+const psay=(c,t)=>{buddy(c);$('pmsg').className=c;$('pmsg').textContent=t};
+function nt(g,m,sd,lv){lv=lv||1;
+ seed=sd||(Date.now()%1000000007);const t=PK(PM[g][m][lv>1?'g'+lv:'g'])();PS={g,m,t,sd,lv,st:PS.st||0};PS.t0=Date.now();
+ $('pt').textContent=(sd?'Задача дня · ':'')+PM[g][m].t+' · '+['🟢 Лёгкий','🟡 Средний','🔴 Сложный'][lv-1];$('pq').textContent=t.q;
+ $('pcw').hidden=g==='js';if(g==='cs')$('pcw').querySelector('pre').innerHTML=hl(t.code);
+ $('ped').hidden=g==='cs';$('pan').hidden=g==='js';$('ped').value=t.s||'';$('pan').value='';
+ $('pout').hidden=true;psay('','');$('pst').textContent='Серия верных подряд: '+PS.st}
+function prac0(g,m,sd){
+ document.body.dataset.l=g;$('pj').classList.toggle('on',g==='js');$('pc').classList.toggle('on',g==='cs');
+ $('ps').hidden=m==null;$('pm').hidden=m!=null;
+ if(m==null){$('pm').innerHTML='';PM[g].forEach((x,i)=>{
+  const s=S.pr[g+i]||{ok:0},lk=i>=CFG.free&&!has(g),c=el('div','','card plan'),mt=el('div','','meter'),b=el('button',lk?'🔒 Премиум':'Тренироваться',lk?'':'pri shine');
+  mt.append(el('i'));mt.firstChild.style.width=Math.min(100,s.ok*10)+'%';
+  c.append(el('h3',x.t),el('p','Решено задач: '+s.ok),mt,b);b.onclick=()=>{location.hash='practice-'+g+'-'+i};$('pm').append(c)});return}
+ nt(g,m,sd)}
+$('pck').onclick=()=>{const {g,m,t}=PS;let ok;
+ if(g==='js'){const u=run($('ped').value+'\n'+(t.t||'')),r=run(t.sol+'\n'+(t.t||''));$('pout').hidden=false;play($('pout').querySelector('.res div'),(u.o+(u.e?'\n⚠ '+u.e:''))||'(пусто)');
+  if(u.e)return psay('er','В коде ошибка — смотри результат ниже.');ok=u.o.trim()===r.o.trim()}
+ else ok=$('pan').value.trim().toLowerCase()===t.ans.toLowerCase();
+ const kk=pk(g,m,PS.lv||1),s=S.pr[kk]=S.pr[kk]||{ok:0,t:0};s.t++;
+ if(!ok){PS.st=0;save();$('pst').textContent='Серия верных подряд: 0';return psay('er',g==='js'?'Вывод не совпал с ожидаемым. Перечитай задание.':'Не совпало. Пройди код по шагам ещё раз.')}
+ const sec=Math.round((Date.now()-PS.t0)/1000);if(sec<20)S.fast=(S.fast||0)+1;s.ok++;if(s.ok===3&&(PS.lv||1)<3)showToast('🔓 Открыт уровень '+((PS.lv||1)+1)+' в модуле «'+PM[g][m].t+'»');PS.st++;S.best=Math.max(S.best||0,PS.st);mark();save();upd();$('pst').textContent='Серия верных подряд: '+PS.st;const gain=[2,4,7][(PS.lv||1)-1];let ex='';if(PS.sd&&S.dd!==today()){S.dd=today();S.bonus=(S.bonus||0)+10;ex=' и +10 за задачу дня'}psay('ok','✅ Верно за '+sec+' с! +'+gain+' очков'+ex+'. Нажми «Новое задание».');save();upd();if(!RM)confetti()};
+$('pnw').onclick=()=>nt(PS.g,PS.m,0,PS.lv);
+$('psl').onclick=()=>{psay('','Ответ: '+(PS.g==='js'?PS.t.sol:PS.t.ans));PS.st=0;$('pst').textContent='Серия верных подряд: 0'};
+const nz=s=>s.replace(/\s+/g,'');
+const XT='Задача для закрепления: здесь только практика, без нового материала.';
+function tj(t,q,s,sol,h,T){const e=run(sol+'\n'+(T||'')).o.trim();L.js.push({t,x:XT,ex:'',task:q,s,e,h,test:T,tk:1});X.js.push({});Z.js.push({k:[]})}
+function tc(t,s,a,e,h){L.cs.push({t,x:XT,ex:'',task:'Допиши недостающее вместо ___ так, чтобы программа вывела ожидаемый результат.',s,e,h,ans:a,tk:1});X.cs.push({});Z.cs.push({k:[]})}
+tj('Площадь прямоугольника','Стороны a = 7 и b = 4. Выведи площадь прямоугольника.','let a = 7;\nlet b = 4;\n','let a=7,b=4;console.log(a*b);','Площадь — произведение сторон: a * b.');
+tj('Среднее трёх чисел','Выведи среднее арифметическое чисел 4, 8 и 15.','','console.log((4+8+15)/3);','Сложи числа, раздели на 3, сумму возьми в скобки.');
+tj('Градусы в Фаренгейты','Переведи 20 °C в °F по формуле C * 9 / 5 + 32 и выведи результат.','let c = 20;\n','let c=20;console.log(c*9/5+32);','Подставь c в формулу и выведи значение.');
+tj('Чётные числа','Выведи чётные числа от 1 до 10, каждое с новой строки.','','for(let i=2;i<=10;i+=2)console.log(i);','Шаг цикла может быть равен 2: i += 2.');
+tj('Обратный отсчёт','Выведи числа от 5 до 1, а затем слово Старт.','','for(let i=5;i>=1;i--)console.log(i);console.log("Старт");','Цикл идёт вниз: i--.');
+tj('Таблица на 7','Выведи таблицу умножения на 7 от 1 до 5 в формате «7 x 1 = 7».','','for(let i=1;i<=5;i++)console.log("7 x "+i+" = "+7*i);','Склей строку: "7 x " + i + " = " + 7 * i.');
+tj('Факториал','Посчитай 6! (произведение чисел от 1 до 6) и выведи результат.','','let f=1;for(let i=1;i<=6;i++)f*=i;console.log(f);','Заведи f = 1 и умножай на i в цикле.');
+tj('Степень двойки','Без оператора ** выведи 2 в степени 10, используя цикл.','','let r=1;for(let i=0;i<10;i++)r*=2;console.log(r);','Умножь результат на 2 десять раз.');
+tj('Гласные в слове','Посчитай гласные буквы (а, е, ё, и, о, у, ы, э, ю, я) в слове и выведи число.','let word = "программирование";\n','let n=0;for(let c of "программирование")if("аеёиоуыэюя".includes(c))n++;console.log(n);','Перебери буквы и проверь: "аеёиоуыэюя".includes(c).');
+tj('Слово наоборот','Выведи слово задом наперёд.','let word = "корабль";\n','console.log("корабль".split("").reverse().join(""));','split("") → reverse() → join("").');
+tj('Максимум без Math.max','Найди наибольшее число в массиве без Math.max и выведи его.','let arr = [3, 17, 8, 42, 5];\n','let arr=[3,17,8,42,5],m=arr[0];for(let x of arr)if(x>m)m=x;console.log(m);','Храни лучшее найденное значение и обновляй его.');
+tj('Сумма положительных','Выведи сумму только положительных чисел массива.','let arr = [-3, 5, -1, 8, 0, 2];\n','let arr=[-3,5,-1,8,0,2],s=0;for(let x of arr)if(x>0)s+=x;console.log(s);','Прибавляй x к сумме, только если x > 0.');
+tj('Сколько слов','Выведи, сколько слов в строке (слова разделены пробелами).','let s = "я учу JavaScript каждый день";\n','console.log("я учу JavaScript каждый день".split(" ").length);','split(" ") вернёт массив слов, у него есть length.');
+tj('Заглавная буква','Сделай первую букву слова заглавной и выведи результат: Привет.','let w = "привет";\n','let w="привет";console.log(w[0].toUpperCase()+w.slice(1));','Первая буква — w[0], остальное — w.slice(1).');
+tj('Надёжный пароль','Напиши функцию isStrong(p): true, если в пароле не меньше 8 символов.','function isStrong(p) {\n  \n}','function isStrong(p){return p.length>=8}','Верни сравнение: p.length >= 8.','console.log(isStrong("qwerty"), isStrong("longpassword"));');
+tj('Квадрат числа','Напиши функцию square(n), возвращающую n в квадрате.','function square(n) {\n  \n}','function square(n){return n*n}','return n * n;','console.log(square(4), square(-3));');
+tj('Проверка чётности','Напиши функцию isEven(n): true для чётных чисел.','function isEven(n) {\n  \n}','function isEven(n){return n%2===0}','Остаток от деления на 2 равен нулю.','console.log(isEven(10), isEven(7));');
+tj('Среднее массива','Напиши функцию avg(arr): среднее арифметическое элементов.','function avg(arr) {\n  \n}','function avg(a){let s=0;for(let x of a)s+=x;return s/a.length}','Сложи элементы и раздели на arr.length.','console.log(avg([2, 4, 6]), avg([10, 20]));');
+tj('Сколько раз встречается','Напиши функцию count(arr, x): сколько раз x встречается в массиве.','function count(arr, x) {\n  \n}','function count(a,x){let n=0;for(let v of a)if(v===x)n++;return n}','Пройди по массиву и считай совпадения.','console.log(count([1, 2, 1, 3, 1], 1), count(["а", "б"], "в"));');
+tj('Уникальные числа','Выведи, сколько различных чисел в массиве. Поможет Set.','let arr = [1, 2, 2, 3, 3, 3];\n','console.log(new Set([1,2,2,3,3,3]).size);','new Set(arr) убирает повторы, у него есть size.');
+tj('Сортировка','Отсортируй массив по возрастанию и выведи элементы через пробел.','let arr = [5, 2, 9, 1];\n','console.log([5,2,9,1].sort((a,b)=>a-b).join(" "));','arr.sort((a, b) => a - b), затем join(" ").');
+tj('Фильтр','Оставь в массиве числа больше 6 и выведи их через запятую без пробелов.','let arr = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];\n','console.log([1,2,3,4,5,6,7,8,9,10].filter(x=>x>6).join(","));','arr.filter(x => x > 6).join(",").');
+tj('Умножение через map','Умножь каждое число массива на 10 с помощью map и выведи через пробел.','let arr = [1, 2, 3];\n','console.log([1,2,3].map(x=>x*10).join(" "));','arr.map(x => x * 10).');
+tj('Сумма через reduce','Найди сумму чисел массива методом reduce и выведи её.','let arr = [1, 2, 3, 4];\n','console.log([1,2,3,4].reduce((a,b)=>a+b,0));','arr.reduce((acc, x) => acc + x, 0).');
+tj('Сумма значений объекта','Выведи сумму всех значений объекта.','let o = { a: 1, b: 2, c: 3 };\n','let o={a:1,b:2,c:3},s=0;for(let k in o)s+=o[k];console.log(s);','for (let k in o) { s += o[k]; }');
+tj('Карточка ученика','Создай объект student с полями name = "Аня" и grade = 5 и выведи: Аня: 5.','','let student={name:"Аня",grade:5};console.log(student.name+": "+student.grade);','Поля читают через точку.');
+tj('Лучший игрок','Выведи имя игрока с наибольшим числом очков p.','let players = [{ n: "А", p: 3 }, { n: "Б", p: 9 }, { n: "В", p: 5 }];\n','let ps=[{n:"А",p:3},{n:"Б",p:9},{n:"В",p:5}],b=ps[0];for(let x of ps)if(x.p>b.p)b=x;console.log(b.n);','Храни лучшего игрока и сравнивай x.p с b.p.');
+tj('Числа Фибоначчи','Выведи первые 8 чисел Фибоначчи через пробел (каждое — сумма двух предыдущих, начиная с 0 и 1).','','let a=0,b=1,r=[];for(let i=0;i<8;i++){r.push(a);[a,b]=[b,a+b]}console.log(r.join(" "));','Заведи a = 0, b = 1 и на каждом шаге сдвигай пару.');
+tj('Простое число','Напиши функцию isPrime(n): true для простых чисел.','function isPrime(n) {\n  \n}','function isPrime(n){if(n<2)return false;for(let i=2;i*i<=n;i++)if(n%i===0)return false;return true}','Проверь делители от 2 до корня из n.','console.log(isPrime(7), isPrime(10), isPrime(2));');
+tj('Итог: калькулятор','Напиши функцию calc(a, op, b), где op — один из "+", "-", "*", "/".','function calc(a, op, b) {\n  \n}','function calc(a,op,b){switch(op){case"+":return a+b;case"-":return a-b;case"*":return a*b;default:return a/b}}','Используй switch по op.','console.log(calc(6, "+", 3), calc(6, "-", 3), calc(6, "*", 3), calc(6, "/", 3));');
+tc('Площадь прямоугольника','int a = 7;\nint b = 4;\nConsole.WriteLine(a ___ b);','*','28','Площадь — произведение сторон.');
+tc('Среднее трёх чисел','double avg = (4 + 8 + 15) ___ 3.0;\nConsole.WriteLine(avg);','/','9','Среднее — сумма, делённая на количество.');
+tc('Градусы в Фаренгейты','int c = 20;\nConsole.WriteLine(c * 9 / 5 ___ 32);','+','68','По формуле к результату прибавляют 32.');
+tc('Чётные числа','for (int i = 2; i <= 10; i ___ 2)\n    Console.WriteLine(i);','+=|= i +','2\n4\n6\n8\n10','Шаг цикла равен 2.');
+tc('Обратный отсчёт','for (int i = 5; i >= 1; i___)\n    Console.WriteLine(i);\nConsole.WriteLine("Старт");','--|-=1|=i-1','5\n4\n3\n2\n1\nСтарт','Счётчик уменьшается: i--.');
+tc('Таблица на 7','for (int i = 1; i <= 5; i++)\n    Console.WriteLine($"7 x {i} = {7 * ___}");','i','7 x 1 = 7\n7 x 2 = 14\n7 x 3 = 21\n7 x 4 = 28\n7 x 5 = 35','Умножай 7 на счётчик цикла.');
+tc('Факториал','int f = 1;\nfor (int i = 1; i <= 6; i++)\n    f ___ i;\nConsole.WriteLine(f);','*=|= f *','720','Накапливай произведение: f *= i.');
+tc('Степень двойки','int r = 1;\nfor (int i = 0; i < 10; i++)\n    r = r * ___;\nConsole.WriteLine(r);','2','1024','Каждый шаг удваивает результат.');
+tc('Гласные в слове','int n = 0;\nforeach (char c in "программирование")\n    if ("аеёиоуыэюя".___(c))\n        n++;\nConsole.WriteLine(n);','Contains','7','Метод проверяет, есть ли символ в строке.');
+tc('Слово наоборот','char[] a = "корабль".ToCharArray();\nArray.___(a);\nConsole.WriteLine(new string(a));','Reverse','ьлбарок','Метод переворачивает массив.');
+tc('Максимум без Math.Max','int[] arr = { 3, 17, 8, 42, 5 };\nint max = arr[0];\nforeach (int x in arr)\n    if (x ___ max)\n        max = x;\nConsole.WriteLine(max);','>','42','Обновляй максимум, если x больше него.');
+tc('Сумма положительных','int[] arr = { -3, 5, -1, 8, 0, 2 };\nint sum = 0;\nforeach (int x in arr)\n    if (x ___ 0)\n        sum += x;\nConsole.WriteLine(sum);','>','15','Нужны только числа больше нуля.');
+tc('Сколько слов','string s = "я учу C# каждый день";\nConsole.WriteLine(s.Split(\' \').___);','Length','5','Split возвращает массив, а у массива есть длина.');
+tc('Заглавная буква','string w = "привет";\nConsole.WriteLine(char.ToUpper(w[0]) + w.___(1));','Substring','Привет','Остаток строки начиная с индекса 1.');
+tc('Надёжный пароль','static bool IsStrong(string p)\n{\n    return p.Length ___ 8;\n}\n\nConsole.WriteLine(IsStrong("qwerty"));\nConsole.WriteLine(IsStrong("longpassword"));','>=','False\nTrue','«Не меньше 8» — это «больше или равно».');
+tc('Квадрат числа','static int Square(int n)\n{\n    return n ___ n;\n}\n\nConsole.WriteLine(Square(4));\nConsole.WriteLine(Square(-3));','*','16\n9','Квадрат — число, умноженное на себя.');
+tc('Проверка чётности','static bool IsEven(int n)\n{\n    return n % 2 ___ 0;\n}\n\nConsole.WriteLine(IsEven(10));\nConsole.WriteLine(IsEven(7));','==','True\nFalse','Остаток сравнивают с нулём двумя знаками равенства.');
+tc('Среднее массива','static double Avg(int[] a)\n{\n    return a.___();\n}\n\nConsole.WriteLine(Avg(new[] { 2, 4, 6 }));\nConsole.WriteLine(Avg(new[] { 10, 20 }));','Average','4\n15','Метод LINQ для среднего называется Average.');
+tc('Сколько раз встречается','int[] a = { 1, 2, 1, 3, 1 };\nint count = 0;\nforeach (int x in a)\n    if (x == 1)\n        count___;\nConsole.WriteLine(count);','++|+=1|=count+1','3','Увеличивай счётчик на 1.');
+tc('Уникальные числа','int[] a = { 1, 2, 2, 3, 3, 3 };\nConsole.WriteLine(a.___().Count());','Distinct','3','Метод убирает повторы.');
+tc('Сортировка','int[] a = { 5, 2, 9, 1 };\nArray.___(a);\nConsole.WriteLine(string.Join(" ", a));','Sort','1 2 5 9','Метод сортирует массив по возрастанию.');
+tc('Фильтр','int[] a = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };\nvar big = a.___(x => x > 6);\nConsole.WriteLine(string.Join(",", big));','Where','7,8,9,10','LINQ-метод отбора элементов по условию.');
+tc('Преобразование Select','int[] a = { 1, 2, 3 };\nvar r = a.___(x => x * 10);\nConsole.WriteLine(string.Join(" ", r));','Select','10 20 30','Метод применяет действие к каждому элементу.');
+tc('Сумма чисел','int[] a = { 1, 2, 3, 4 };\nConsole.WriteLine(a.___());','Sum','10','Метод LINQ для суммы называется Sum.');
+tc('Сумма значений словаря','var d = new Dictionary<string, int> { ["a"] = 1, ["b"] = 2, ["c"] = 3 };\nint sum = 0;\nforeach (var v in d.___)\n    sum += v;\nConsole.WriteLine(sum);','Values','6','Свойство словаря со всеми значениями.');
+tc('Карточка ученика','Student s = new Student { Name = "Аня", Grade = 5 };\nConsole.WriteLine(s.Name + ": " + s.___);\n\nclass Student\n{\n    public string Name;\n    public int Grade;\n}','Grade','Аня: 5','Нужно второе поле класса.');
+tc('Лучший игрок','var p = new List<(string n, int s)> { ("А", 3), ("Б", 9), ("В", 5) };\nvar best = p[0];\nforeach (var x in p)\n    if (x.s ___ best.s)\n        best = x;\nConsole.WriteLine(best.n);','>','Б','Обновляй лучшего, если очков больше.');
+tc('Числа Фибоначчи','int a = 0, b = 1;\nfor (int i = 0; i < 8; i++)\n{\n    Console.Write(a + " ");\n    int t = a + b;\n    a = b;\n    b = ___;\n}','t','0 1 1 2 3 5 8 13 ','Новое b — сумма старых a и b, она лежит в t.');
+tc('Простое число','static bool IsPrime(int n)\n{\n    if (n < 2) return false;\n    for (int i = 2; i * i <= n; i++)\n        if (n % i == 0) return ___;\n    return true;\n}\n\nConsole.WriteLine(IsPrime(7));\nConsole.WriteLine(IsPrime(10));\nConsole.WriteLine(IsPrime(2));','false','True\nFalse\nTrue','Если нашёлся делитель, число не простое.');
+tc('Итог: калькулятор','static int Calc(int a, string op, int b)\n{\n    switch (op)\n    {\n        case "+": return a + b;\n        case "-": return a - b;\n        case "*": return a * b;\n        default: return a ___ b;\n    }\n}\n\nConsole.WriteLine(Calc(6, "/", 3));','/','2','Остальной вариант — деление.');
+const tdone=()=>S.d.js.filter(i=>L.js[i].tk).length+S.d.cs.filter(i=>L.cs[i].tk).length;
+ACH.push(
+['🧗','Первые 10 задач','Реши 10 задач из задачника',()=>tdone()>=10],
+['🏆','Задачник JavaScript','Реши все задачи JavaScript',()=>S.d.js.filter(i=>L.js[i].tk).length>=30],
+['🥇','Задачник C#','Реши все задачи C#',()=>S.d.cs.filter(i=>L.cs[i].tk).length>=30],
+['⚡','Быстрый ум','Реши задачу в тренажёре быстрее чем за 20 секунд',()=>(S.fast||0)>0],
+['🔊','Звукорежиссёр','Включи или выключи звук',()=>!!S.sndUsed],
+['🦊','Друг Кодика','Получи 10 подбадриваний от Кодика',()=>(S.talk||0)>=10]);
+const TIPS=['Называй переменные понятно: score лучше, чем x.','Читай ошибки сверху вниз: первая строка обычно самая важная.','Разбивай большую задачу на маленькие шаги.','Закомментируй часть кода, чтобы быстро проверить догадку.','Пиши код небольшими кусками и запускай после каждого.','Один и тот же код дважды — повод написать функцию.','Индексы массива начинаются с нуля — и в JavaScript, и в C#.','Не бойся гуглить: разработчики делают это каждый день.'];
+let AC;
+function beep(f,d){if(S.mute)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.value=.06;o.connect(g);g.connect(AC.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.stop(AC.currentTime+d)}catch(e){}}
+const sfx=ok=>ok?[523,659,784].forEach((f,i)=>setTimeout(()=>beep(f,.18),i*110)):beep(180,.25);
+const PRZ=['Отлично!','Так держать!','Чистая работа!','Вот это да!','Супер, идём дальше!'],ENC=['Почти! Попробуй ещё.','Не сдавайся — ты близко.','Ошибки — часть учёбы.','Перечитай условие и повтори.'];
+function buddy(c){if(c!=='ok'&&c!=='er')return;const a=c==='ok'?PRZ:ENC,e=$('bb');e.textContent=a[Math.floor(Math.random()*a.length)];e.hidden=false;S.talk=(S.talk||0)+1;clearTimeout(buddy.t);buddy.t=setTimeout(()=>{e.hidden=true},2800);sfx(c==='ok')}
+$('sn').textContent=S.mute?'🔇':'🔊';
+$('sn').onclick=()=>{S.mute=!S.mute;S.sndUsed=1;$('sn').textContent=S.mute?'🔇':'🔊';save();chk();if(!S.mute)sfx(1)};
+$('tip').textContent=TIPS[+today().replace(/-/g,'')%TIPS.length];
+$('ed').addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter')$('ck').click()});
+$('ped').addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter')$('pck').click()});
+$('pan').addEventListener('keydown',e=>{if(e.key==='Enter')$('pck').click()});
+const pk=(g,i,l)=>g+i+(l>1?'_'+l:'');
+const lvOpen=(g,i,l)=>l<2||((S.pr[pk(g,i,l-1)]||{ok:0}).ok>=3);
+const prx=()=>Object.entries(S.pr).reduce((a,[k,v])=>a+v.ok*(k.endsWith('_3')?7:k.endsWith('_2')?4:2),0);
+const JS2=[
+()=>{const a=R(2,9),b=R(10,19);return J(`Даны a = ${a} и b = ${b}. Поменяй значения местами и выведи a и b через пробел.`,`let a = ${a};\nlet b = ${b};\n`,`let a=${a},b=${b};[a,b]=[b,a];console.log(a,b);`)},
+()=>{const n=PK([R(1,9),R(10,99),R(100,500)]);return J(`Число n = ${n}. Выведи «малое», если n < 10, «среднее», если n от 10 до 99, иначе «большое».`,`let n = ${n};\n`,`let n=${n};console.log(n<10?"малое":n<100?"среднее":"большое");`)},
+()=>{const n=R(4,9);return J(`Выведи квадраты чисел от 1 до ${n} через пробел.`,'',`let r=[];for(let i=1;i<=${n};i++)r.push(i*i);console.log(r.join(" "));`)},
+()=>J('Напиши функцию f(n), которая возвращает сумму чисел от 1 до n.','function f(n) {\n  \n}','function f(n){let s=0;for(let i=1;i<=n;i++)s+=i;return s}','console.log(f(5), f(10));'),
+()=>{const w=PK(WD),k=R(2,4);return J(`Выведи слово "${w}", повторённое ${k} раза через дефис.`,`let w = "${w}";\n`,`let w="${w}";console.log(Array(${k}).fill(w).join("-"));`)},
+()=>{const a=R(20,99),b=R(3,9);return J(`Выведи целую часть и остаток от деления ${a} на ${b} через пробел.`,'',`console.log(Math.floor(${a}/${b}),${a}%${b});`)},
+()=>{const y=R(1990,2030);return J(`Дан год y = ${y}. Выведи true, если он високосный (кратен 4, но не 100, либо кратен 400), иначе false.`,`let y = ${y};\n`,`let y=${y};console.log((y%4===0&&y%100!==0)||y%400===0);`)},
+()=>{const a=[R(1,9),R(10,19),R(20,29)];return J(`Выведи массив [${a}] в обратном порядке через пробел.`,`let arr = [${a}];\n`,`let arr=[${a}];console.log(arr.reverse().join(" "));`)}];
+const JS3=[
+()=>{const a=R(1,20),b=R(1,20),c=R(1,20);return J(`Даны a = ${a}, b = ${b}, c = ${c}. Выведи их среднее, округлённое до целого (Math.round).`,`let a = ${a};\nlet b = ${b};\nlet c = ${c};\n`,`let a=${a},b=${b},c=${c};console.log(Math.round((a+b+c)/3));`)},
+()=>{const n=R(1,60);return J(`Дано n = ${n}. Выведи Fizz, если n кратно 3, Buzz — если кратно 5, FizzBuzz — если кратно обоим, иначе само число.`,`let n = ${n};\n`,`let n=${n};console.log(n%15===0?"FizzBuzz":n%3===0?"Fizz":n%5===0?"Buzz":n);`)},
+()=>{const n=R(12,60);return J(`Сколько делителей у числа ${n} (включая 1 и само число)? Выведи количество.`,`let n = ${n};\n`,`let n=${n},c=0;for(let i=1;i<=n;i++)if(n%i===0)c++;console.log(c);`)},
+()=>J('Напиши функцию fact(n): факториал числа n (для 0 вернуть 1).','function fact(n) {\n  \n}','function fact(n){let r=1;for(let i=2;i<=n;i++)r*=i;return r}','console.log(fact(5), fact(0), fact(7));'),
+()=>{const w=PK(['шалаш','топот','слово','радар','код','кабак']);return J(`Выведи true, если слово "${w}" — палиндром, иначе false.`,`let w = "${w}";\n`,`let w="${w}";console.log(w===w.split("").reverse().join(""));`)},
+()=>{const n=R(100,999);return J(`Найди сумму цифр числа ${n} и выведи её.`,`let n = ${n};\n`,`let n=${n},s=0;while(n>0){s+=n%10;n=Math.floor(n/10)}console.log(s);`)},
+()=>{const a=R(3,10),b=R(3,10),c=R(3,10);return J(`Выведи true, если из отрезков ${a}, ${b} и ${c} можно построить треугольник (каждая сторона меньше суммы двух других), иначе false.`,`let a = ${a}, b = ${b}, c = ${c};\n`,`let a=${a},b=${b},c=${c};console.log(a<b+c&&b<a+c&&c<a+b);`)},
+()=>{const a=[];while(a.length<5){const x=R(1,40);if(!a.includes(x))a.push(x)}return J(`Выведи второй по величине элемент массива [${a}].`,`let arr = [${a}];\n`,`let arr=[${a}];console.log([...arr].sort((x,y)=>y-x)[1]);`)}];
+const CS2=[
+()=>{const a=R(1,9),b=R(10,19);return C(`int a = ${a};\nint b = ${b};\nint t = a;\na = b;\nb = t;\nConsole.WriteLine(a + " " + b);`,b+' '+a)},
+()=>{const n=PK([R(1,9),R(10,99),R(100,500)]);return C(`int n = ${n};\nif (n < 10)\n    Console.WriteLine("малое");\nelse if (n < 100)\n    Console.WriteLine("среднее");\nelse\n    Console.WriteLine("большое");`,n<10?'малое':n<100?'среднее':'большое')},
+()=>{const n=R(6,30);return C(`int c = 0;\nfor (int i = 1; i <= ${n}; i++)\n{\n    if (i % 2 == 0) c++;\n}\nConsole.WriteLine(c);`,Math.floor(n/2))},
+()=>{const a=R(2,9),b=R(2,9);return C(`static int F(int a, int b)\n{\n    return a * b + 1;\n}\n\nConsole.WriteLine(F(${a}, ${b}));`,a*b+1)},
+()=>{const w=PK(WD);return C(`string s = "${w}";\nConsole.WriteLine(s[0] + "" + s[s.Length - 1]);`,w[0]+w[w.length-1])},
+()=>{const a=R(20,99),b=R(3,9);return C(`Console.WriteLine(${a} / ${b} + ${a} % ${b});`,Math.floor(a/b)+a%b)},
+()=>{const a=R(0,5),b=R(0,5);return C(`int a = ${a};\nint b = ${b};\nConsole.WriteLine(a > b || a == 0);`,a>b||a==0?'True':'False')},
+()=>{const a=[R(1,9),R(10,19),R(20,29)];return C(`int[] arr = { ${a} };\nint s = 0;\nforeach (int x in arr) s += x;\nConsole.WriteLine(s);`,a[0]+a[1]+a[2])}];
+const CS3=[
+()=>{const x=R(1,9);return C(`int x = ${x};\nx += 3;\nx *= 2;\nx -= 1;\nConsole.WriteLine(x);`,(x+3)*2-1)},
+()=>{const a=R(1,20),b=R(1,20);return C(`int a = ${a};\nint b = ${b};\nif (a > b && a % 2 == 0)\n    Console.WriteLine("A");\nelse if (a > b)\n    Console.WriteLine("B");\nelse\n    Console.WriteLine("C");`,a>b&&a%2==0?'A':a>b?'B':'C')},
+()=>{const n=R(10,60);let s=0,i=1;while(i<n){s+=i;i*=2}return C(`int s = 0;\nint i = 1;\nwhile (i < ${n})\n{\n    s += i;\n    i *= 2;\n}\nConsole.WriteLine(s);`,s)},
+()=>{const n=R(3,6);let f=1;for(let i=2;i<=n;i++)f*=i;return C(`static int F(int n)\n{\n    if (n <= 1) return 1;\n    return n * F(n - 1);\n}\n\nConsole.WriteLine(F(${n}));`,f)},
+()=>{const w=PK(WD);return C(`string s = "${w}";\nConsole.WriteLine(s.ToUpper().Substring(0, 3));`,w.toUpperCase().slice(0,3))},
+()=>{const a=R(3,12),b=R(1,9);return C(`Console.WriteLine(Math.Pow(${a}, 2) + ${b});`,a*a+b)},
+()=>{const p=rnd()<.5,q=rnd()<.5;return C(`bool p = ${p};\nbool q = ${q};\nConsole.WriteLine(!(p && q) == (!p || !q));`,'True')},
+()=>{const a=[R(1,9),R(10,19),R(20,29)];return C(`int[] arr = { ${a} };\nArray.Reverse(arr);\nConsole.WriteLine(arr[0]);`,a[2])}];
+['js','cs'].forEach(g=>PM[g].forEach((m,i)=>{m.g2=[(g==='js'?JS2:CS2)[i]];m.g3=[(g==='js'?JS3:CS3)[i]]}));
+function prac(g,m,sd,lv){
+ document.body.dataset.l=g;$('pj').classList.toggle('on',g==='js');$('pc').classList.toggle('on',g==='cs');
+ $('ps').hidden=m==null;$('pm').hidden=m!=null;
+ if(m!=null){nt(g,m,sd,lv);return}
+ $('pm').innerHTML='';
+ PM[g].forEach((x,i)=>{const lk=i>=CFG.free&&!has(g),c=el('div','','card plan'),r=el('div','','row'),mt=el('div','','meter'),tot=[1,2,3].reduce((a,l)=>a+(S.pr[pk(g,i,l)]||{ok:0}).ok,0);
+  mt.append(el('i'));mt.firstChild.style.width=Math.min(100,tot*5)+'%';c.append(el('h3',x.t),el('p','Решено задач: '+tot),mt,r);
+  [1,2,3].forEach(l=>{const o=lvOpen(g,i,l),b=el('button',(lk||!o?'🔒':['🟢','🟡','🔴'][l-1])+' '+l,o&&!lk?'pri':'');b.title=lk?'Нужен тариф':o?'Уровень '+l:'Реши 3 задачи на уровне '+(l-1);
+   b.onclick=()=>{if(lk)location.hash='practice-'+g+'-'+i;else if(!o)showToast('Реши 3 задачи на уровне '+(l-1)+', чтобы открыть уровень '+l);else location.hash='practice-'+g+'-'+i+'-'+l};r.append(b)});
+  $('pm').append(c)})}
+$('phn').onclick=()=>{const t=PS.t,g=PS.g;if(!(S.inv&&S.inv.hint>0)){showToast('Подсказок нет — купи их в магазине (⭐ 5)','shop');return}
+ S.inv.hint--;save();psay('','💡 '+(g==='js'?'Решение начинается так: '+t.sol.slice(0,Math.ceil(t.sol.length*.45))+'…':'Ответ начинается с «'+t.ans[0]+'», всего символов: '+t.ans.length)+' (осталось подсказок: '+S.inv.hint+')')};
+$('psk').onclick=()=>{if(!(S.inv&&S.inv.skip>0)){showToast('Пропусков нет — купи их в магазине (⭐ 3)','shop');return}
+ S.inv.skip--;save();nt(PS.g,PS.m,0,PS.lv);psay('','⏭ Задача пропущена, серия сохранена (осталось пропусков: '+S.inv.skip+')')};
+const bal=()=>xpv()-(S.spent||0);
+const SHOP=[
+{k:'hint',n:'Подсказка',i:'💡',c:5,d:'Открывает начало решения в тренажёре',t:'c'},
+{k:'skip',n:'Пропуск задачи',i:'⏭',c:3,d:'Сменить задачу, не потеряв серию',t:'c'},
+{k:'cat',n:'Кодик-кот',i:'🐱',c:20,d:'Новый облик талисмана',t:'s'},
+{k:'panda',n:'Кодик-панда',i:'🐼',c:30,d:'Новый облик талисмана',t:'s'},
+{k:'robot',n:'Кодик-робот',i:'🤖',c:40,d:'Новый облик талисмана',t:'s'},
+{k:'owl',n:'Кодик-сова',i:'🦉',c:50,d:'Новый облик талисмана',t:'s'},
+{k:'mint',n:'Палитра «Мята»',i:'🌿',c:40,d:'Зелёные акценты на всём сайте',t:'p'},
+{k:'sunset',n:'Палитра «Закат»',i:'🌇',c:60,d:'Розово-красные акценты на всём сайте',t:'p'}];
+const SK={cat:'🐱',panda:'🐼',robot:'🤖',owl:'🦉'};
+function skin(){$('bi').textContent=SK[S.skin]||'🦊';document.body.dataset.pal=S.pal||''}
+function buyItem(x){
+ if(bal()<x.c){showToast('Не хватает очков: нужно ⭐ '+x.c);return}
+ S.spent=(S.spent||0)+x.c;
+ if(x.t==='c'){S.inv=S.inv||{};S.inv[x.k]=(S.inv[x.k]||0)+1}else{S.own=S.own||[];S.own.push(x.k);if(x.t==='s')S.skin=x.k;else S.pal=x.k}
+ save();upd();skin();shop();showToast('🛍 Куплено: '+x.n);sfx(1)}
+function shop(){
+ $('bal').textContent='Баланс: ⭐ '+bal()+' · всего заработано: '+xpv();$('shp').innerHTML='';
+ SHOP.forEach(x=>{const c=el('div','','card plan'),own=(S.own||[]).includes(x.k),inv=S.inv||{};let b;
+  c.append(el('span',x.i,'ico'),el('h3',x.n),el('p',x.d),el('div','⭐ '+x.c,'price'));
+  if(x.t==='c'){c.append(el('p','В запасе: '+(inv[x.k]||0),'mu'));b=el('button','Купить','pri shine');b.onclick=()=>buyItem(x)}
+  else if(!own){b=el('button','Купить','pri shine');b.onclick=()=>buyItem(x)}
+  else{const on=x.t==='s'?S.skin===x.k:S.pal===x.k;b=el('button',on?'✓ Надето':'Надеть');b.onclick=()=>{if(x.t==='s')S.skin=on?'':x.k;else S.pal=on?'':x.k;save();skin();shop()}}
+  c.append(b);$('shp').append(c)});
+ $('ern').innerHTML='';['Урок или задача курса: +10','Задача в тренажёре: +2 (🟢), +4 (🟡), +7 (🔴)','Задача дня, первая за сутки: +10','Первая активность каждого дня: +5','Каждое новое достижение: +15','Звание зависит от всех заработанных очков — траты его не уменьшают'].forEach(s=>$('ern').append(el('li',s)))}
+ACH.push(
+['🟡','Средний уровень','Реши 3 задачи на уровне 2 в любом модуле',()=>Object.entries(S.pr).some(([k,v])=>k.endsWith('_2')&&v.ok>=3)],
+['🔴','Сложно, но можно','Реши 3 задачи на уровне 3 в любом модуле',()=>Object.entries(S.pr).some(([k,v])=>k.endsWith('_3')&&v.ok>=3)],
+['🛍','Первая покупка','Потрать очки в магазине',()=>(S.spent||0)>0],
+['🎒','Коллекционер','Купи три облика или палитры',()=>(S.own||[]).length>=3]);
+$('toast').onclick=()=>{const g=$('toast').dataset.go;if(g)location.hash=g};
+skin();
+function cp(t,m){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>showToast(m),()=>showToast('Не удалось скопировать — выдели текст и скопируй вручную'))}
+function support(){
+ S.seenSup=1;save();document.body.dataset.l='js';
+ const b=$('sup');b.innerHTML='';
+ if(!DON.link&&!DON.card){b.append(el('h3','Донаты откроются совсем скоро'),el('p','Спасибо, что захотели поддержать проект — это очень приятно! Пока можно просто рассказать о сайте друзьям: ссылку можно скопировать ниже.'));return}
+ b.append(el('h3','Спасибо, что хочешь помочь!'));
+ if(DON.link){const a=el('a','❤ Перейти к донату','btn big pri shine');a.href=DON.link;a.target='_blank';a.rel='noopener';b.append(el('p','Сумму выбираешь сам на странице оплаты.'),a)}
+ if(DON.card){b.append(el('p',(DON.link?'Или переведи':'Переведи')+' на карту'+(DON.holder?' (получатель: '+DON.holder+')':'')+':'),el('div',DON.card,'cardno'));const c=el('button','Скопировать номер карты');c.onclick=()=>cp(DON.card.replace(/\s/g,''),'Номер карты скопирован');b.append(c)}}
+$('shr').onclick=()=>cp(location.href.split('#')[0],'Ссылка на сайт скопирована');
+const el=(t,s,c)=>{const e=document.createElement(t);if(s)e.textContent=s;if(c)e.className=c;return e};
+function theory(m){
+ const gs=m==='vs'?['js','cs']:[m];
+ document.body.dataset.l=m==='cs'?'cs':'js';$('v-theory').classList.toggle('wide',m==='vs');
+ ['js','cs','vs'].forEach(k=>$('t'+k[0]).classList.toggle('on',k===m));
+ $('toc').innerHTML='';$('thb').innerHTML='';
+ L.js.forEach((l,i)=>{if(l.tk)return;
+  const title=gs.length>1?(L.js[i].t===L.cs[i].t?l.t:L.js[i].t+' / '+L.cs[i].t):L[gs[0]][i].t,sec=el('section','','card tp rv'),cols=el('div','',gs.length>1?'cols':'');
+  sec.id='tp'+i;sec.append(el('h2',(i+1)+'. '+title));if(gs.some(g=>i>=CFG.free&&!has(g))){const bb=el('button','Открыть доступ','pri shine');sec.append(el('p','🔒 Этот раздел открывается после покупки. Первые '+CFG.free+' темы бесплатны.'),bb);bb.onclick=()=>{location.hash='pricing'};$('thb').append(sec);io.observe(sec);const c0=el('button','🔒 '+(i+1)+'. '+title);c0.onclick=()=>sec.scrollIntoView();$('toc').append(c0);return}
+  gs.forEach(g=>{
+   const d=el('div'),q=L[g][i],z=Z[g][i],a=el('div'),b=el('div'),n=el('div','','note');
+   if(gs.length>1)d.append(el('h4',NM[g],'lg'));
+   d.append(el('p',q.x),a,el('p',X[g][i].th));if(z.b)d.append(el('h3',z.b[0]),el('p',z.b[1]),b);
+   blk(a,q.ex,RS(g,i));if(z.b)blk(b,z.b[2],z.b[3]);
+   n.innerHTML='<b>Запомни</b><ul></ul>';z.k.forEach(s=>n.lastChild.append(el('li',s)));
+   d.append(n);cols.append(d)});
+  const r=el('div','','row');r.style.marginTop='18px';
+  gs.forEach(g=>{const bt=el('button','✍️ Практика: '+NM[g],'pri shine');bt.onclick=()=>{location.hash=g+'-'+(i+1)};r.append(bt)});
+  sec.append(cols,r);$('thb').append(sec);io.observe(sec);
+  const c=el('button',(i+1)+'. '+title);c.onclick=()=>sec.scrollIntoView();$('toc').append(c)})}
+addEventListener('scroll',()=>{const e=document.documentElement;$('rp').style.width=e.scrollTop/Math.max(1,e.scrollHeight-e.clientHeight)*100+'%'},{passive:true});
+function lesson(g,i){
+ const l=L[g][i],x=X[g][i],z=Z[g][i],done=S.d[g].includes(i),last=i>=L[g].length-1;
+ S.lang=g;S.i=i;document.body.dataset.l=g;
+ $('bc').textContent=NM[g];$('bc').href='#'+g;$('bl').textContent='Урок '+(i+1)+': '+l.t;
+ $('t').textContent=l.t;$('x').textContent=l.x;$('th').textContent=x.th||'';const hb=!!z.b;['bt','bp','b2'].forEach(k=>$(k).hidden=!hb);if(hb){$('bt').textContent=z.b[0];$('bp').textContent=z.b[1]}
+ $('kp').innerHTML='';document.querySelector('#c1 .note').hidden=!(z.k&&z.k.length);(z.k||[]).forEach((s,n)=>{const li=document.createElement('li');li.textContent=s;li.style.setProperty('--d',n*.2+'s');$('kp').append(li)});
+ $('b1').innerHTML='';$('b2').innerHTML='';
+ const p1=l.ex?blk($('b1'),l.ex,RS(g,i)):()=>{};if(hb)blk($('b2'),z.b[2],z.b[3]);
+ const q=x.q||['',[],0];$('qq').textContent=q[0];$('qo').innerHTML='';$('qm').textContent='';
+ q[1].forEach((o,k)=>{const b=document.createElement('button');b.textContent=o;b.onclick=()=>{
+  b.className='';void b.offsetWidth;
+  if(k===q[2]){b.className='good';buddy('ok');$('qm').className='ok';$('qm').textContent='✅ Верно! Ниже открылась практика.';$('pr').hidden=false;sp(3)}
+  else{b.className='bad';buddy('er');$('qm').className='er';$('qm').textContent='Не совсем. Перечитай теорию и попробуй ещё раз.'}};$('qo').append(b)});
+ $('pr').hidden=!done&&!!x.q;$('c2').hidden=!x.q;sp(done||!x.q?3:1);$('task').textContent='Задание: '+l.task;$('ed').value=l.s;play($('exp'),l.e);
+ $('run').hidden=g==='cs';$('out').hidden=true;say('','');
+ $('note').textContent=g==='cs'?'C# не запускается в браузере: задание проверяется по шаблону, а вывод программы появится после верного ответа.':'';
+ $('nx').hidden=!done;$('nx').textContent=last?'К списку уроков':'Следующий урок';
+ $('nx').onclick=()=>{location.hash=last?g:g+'-'+(i+2)};
+ document.querySelectorAll('#v-lesson .rv').forEach(e=>{e.classList.remove('show');io.observe(e)});
+ setTimeout(p1,700);
+}
+document.querySelectorAll('.sp button').forEach(b=>b.onclick=()=>{const e=$(b.dataset.t);
+ if(e.hidden){$('c2').scrollIntoView();$('qm').className='er';$('qm').textContent='Сначала ответь на вопрос — тогда откроется практика.'}else e.scrollIntoView()});
+$('run').onclick=()=>{const r=run($('ed').value);out(r.o+(r.e?'\n⚠ '+r.e:''))};
+$('hb').onclick=()=>say('','💡 '+L[S.lang][S.i].h);
+$('ck').onclick=()=>{
+ const g=S.lang,l=L[g][S.i],c=$('ed').value;let ok;
+ if(g==='js'){
+  const r=run(c+'\n'+(l.test||''));out(r.o+(r.e?'\n⚠ '+r.e:''));
+  if(r.e)return say('er','В коде ошибка — смотри сообщение выше.');
+  ok=r.o.trim()===l.e&&(l.m||[]).every(x=>x.test(c));
+  if(ok&&l.a){const q=run(c.replace(l.a[0],l.a[1])+'\n'+(l.test||''));ok=!q.e&&q.o.trim()===l.a[2]}
+ }else{ok=l.ans?l.ans.split('|').some(a=>nz(c)===nz(l.s.replace('___',a))):!c.includes('___')&&(l.m||[]).every(x=>x.test(c));if(ok)out('Вывод программы:\n'+l.e)}
+ if(!ok)return say('er','Пока не то. Перечитай теорию или нажми «Подсказка».');
+ const d=S.d[g],first=!d.includes(S.i);if(first)d.push(S.i);save();mark();upd();
+ say('ok',d.length===L[g].length?'🎉 Курс пройден! Следующий шаг — другой курс на главной.':first?'✅ Верно! +10 XP':'✅ Верно!');
+ $('nx').hidden=false;if(!RM)confetti();
+};
+
+$('ed').onkeydown=e=>{if(e.key==='Tab'){e.preventDefault();const t=e.target;t.setRangeText('  ',t.selectionStart,t.selectionEnd,'end')}};
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.go});
+function route(){
+ const h=location.hash.slice(1)||'home',th=h.match(/^theory(?:-(js|cs|vs))?$/);if(th){S.seenTh=1;save();theory(th[1]||'js');VW.forEach(k=>$('v-'+k).hidden=k!=='theory');$('rp').hidden=false;upd();scrollTo({top:0,behavior:'instant'});return}$('rp').hidden=true;const pq=h.match(/^practice(?:-(js|cs|daily))?(?:-(\d+))?(?:-([123]))?$/);
+if(pq){let g=pq[1]||'js',m=pq[2]==null?null:+pq[2],sd;
+ if(g==='daily'){g='js';sd=+today().replace(/-/g,'');m=sd%(has('js')?PM.js.length:CFG.free)}
+ else if(m!=null&&m>=PM[g].length)m=null;
+ document.body.dataset.l=g;
+ {V('prac');const lv=pq[3]?+pq[3]:1;if(m!=null&&!lvOpen(g,m,lv)){showToast('Этот уровень ещё закрыт: сначала реши 3 задачи на предыдущем');prac(g,null)}else prac(g,m,sd,lv)}
+ upd();scrollTo({top:0,behavior:'instant'});return}
+const px=h.match(/^(pricing|support|about|me|cert|achievements|shop)(?:-(js|cs))?$/);if(px){document.body.dataset.l=px[2]||'js';const w=px[1]==='pricing'||px[1]==='support'?'sup':px[1]==='achievements'?'me':px[1];if(w==='sup')support();if(w==='me')me();if(w==='shop')shop();if(w==='cert')cert(px[2]||'js');V(w);upd();scrollTo({top:0,behavior:'instant'});if(px[1]==='achievements')$('ah').scrollIntoView();return}const m=h.match(/^(js|cs)(?:-(\d+))?$/);let v='home';
+ if(m){const n=+m[2];if(n>=1&&n<=L[m[1]].length){v='lesson';lesson(m[1],n-1)}else{v='course';course(m[1])}}else document.body.dataset.l='js';
+ VW.forEach(k=>$('v-'+k).hidden=k!==v);
+ upd();scrollTo({top:0,behavior:'instant'});
+}
+addEventListener('hashchange',route);route();
+
+</script>
+</body>
+</html>
