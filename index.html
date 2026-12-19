@@ -809,7 +809,7 @@ function course0(g){
 }
 
 const CFG={free:0,plans:{js:{n:'JavaScript',p:0},cs:{n:'C#',p:0},all:{n:'Всё',p:0}},promos:{}};
-const DON={link:'',card:'',holder:''};
+const DON={link:'https://pay.cloudtips.ru/p/60fc59f3',card:'',holder:''};
 S.pro=S.pro||{};
 const has=g=>true;
 const fmt=p=>p.toLocaleString('ru-RU')+' ₽';
@@ -1108,7 +1108,7 @@ function support(){
  const b=$('sup');b.innerHTML='';
  if(!DON.link&&!DON.card){b.append(el('h3','Донаты откроются совсем скоро'),el('p','Спасибо, что захотели поддержать проект — это очень приятно! Пока можно просто рассказать о сайте друзьям: ссылку можно скопировать ниже.'));return}
  b.append(el('h3','Спасибо, что хочешь помочь!'));
- if(DON.link){const a=el('a','❤ Перейти к донату','btn big pri shine');a.href=DON.link;a.target='_blank';a.rel='noopener';b.append(el('p','Сумму выбираешь сам на странице оплаты.'),a)}
+ if(DON.link){const a=el('a','❤ Перейти к донату','btn big pri shine');a.href=DON.link;a.target='_blank';a.rel='noopener';b.append(el('p','Оплата проходит на странице сервиса CloudTips: сумму ты выбираешь сам, а данные карты сайту КодКвест не передаются. Сервис принимает карты российских банков.'),a)}
  if(DON.card){b.append(el('p',(DON.link?'Или переведи':'Переведи')+' на карту'+(DON.holder?' (получатель: '+DON.holder+')':'')+':'),el('div',DON.card,'cardno'));const c=el('button','Скопировать номер карты');c.onclick=()=>cp(DON.card.replace(/\s/g,''),'Номер карты скопирован');b.append(c)}}
 $('shr').onclick=()=>cp(location.href.split('#')[0],'Ссылка на сайт скопирована');
 const el=(t,s,c)=>{const e=document.createElement(t);if(s)e.textContent=s;if(c)e.className=c;return e};
